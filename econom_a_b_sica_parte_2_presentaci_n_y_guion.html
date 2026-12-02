@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Economía Básica · Parte 2 — Invertir para dormir en paz</title>
+
+  <!-- Tipografía Inter (misma limpieza visual que la serie de Finanzas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Librería ligera para generar códigos QR en SVG nítidos -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+  <script>
+    // Configuración de paleta coherente con "Salud Financiera Real" (Parte 1)
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FAFAF8',
+            ink: '#102622',
+            muted: '#4B5E5A',
+            accent: '#D96B00',
+            accentSoft: '#FFF4E8',
+            line: '#D6DDE3',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos base mínimos para transiciones de diapositivas y modo impresión */
+    html, body {
+      background-color: #FAFAF8;
+      color: #102622;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Transición suave al cambiar de diapositiva */
+    .slide-enter {
+      animation: slideFadeIn 0.28s ease-out forwards;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Línea punteada característica de la Parte 1 */
+    .timeline-dashed {
+      background-image: linear-gradient(to right, #CBD5E1 55%, rgba(255, 255, 255, 0) 0%);
+      background-position: center;
+      background-size: 12px 2px;
+      background-repeat: repeat-x;
+    }
+
+    /* Scrollbar sutil para paneles internos */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    /* Reglas de impresión limpias según el modo seleccionado (diapositivas o guion) */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      body.print-script-mode #app-shell {
+        display: none !important;
+      }
+      body.print-script-mode #print-script-container {
+        display: block !important;
+      }
+      body.print-slides-mode #app-shell {
+        display: none !important;
+      }
+      body.print-slides-mode #print-slides-container {
+        display: block !important;
+      }
+      .print-page-break {
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accentSoft selection:text-ink">
+
+  <!-- Contenedor principal de la aplicación interactiva -->
+  <div id="app-shell" class="min-h-screen flex flex-col">
+
+    <!-- Barra superior minimalista: marca, progreso, cronómetro y controles del moderador -->
+    <header class="sticky top-0 z-30 bg-canvas/90 backdrop-blur-md border-b border-stone-200/80 px-4 sm:px-6 py-3">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Identidad de serie + índice rápido -->
+        <div class="flex items-center gap-3">
+          <button
+            id="btn-overview"
+            type="button"
+            class="flex items-center gap-2.5 text-left group focus:outline-none"
+            title="Ver índice de diapositivas (M)"
+          >
+            <span class="w-3 h-3 rounded-full bg-accent shrink-0 transition-transform group-hover:scale-125"></span>
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-widest text-muted leading-none">Serie Finanzas · Parte 2</span>
+              <span id="header-slide-title" class="text-sm font-semibold text-ink truncate max-w-[180px] sm:max-w-xs block mt-0.5">
+                Invertir para dormir en paz
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Controles centrales y derechos: cronómetro 60m + panel guion + guion completo -->
+        <div class="flex items-center gap-2 sm:gap-3">
+
+          <!-- Cronómetro discreto para la sesión de 60 minutos -->
+          <div class="flex items-center gap-1.5 bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 shadow-sm">
+            <span id="timer-dot" class="w-2 h-2 rounded-full bg-stone-300"></span>
+            <span id="timer-display" class="text-xs sm:text-sm font-mono font-semibold text-ink tabular-nums">00:00</span>
+            <span class="text-[11px] text-muted hidden sm:inline">/ 60:00</span>
+            <button
+              id="btn-timer-toggle"
+              type="button"
+              class="ml-1 px-2 py-0.5 text-xs font-medium rounded-lg bg-stone-100 hover:bg-accentSoft hover:text-accent text-ink transition-colors"
+              title="Iniciar / Pausar cronómetro"
+            >
+              Iniciar
+            </button>
+            <button
+              id="btn-timer-reset"
+              type="button"
+              class="p-1 text-muted hover:text-ink rounded-lg transition-colors"
+              title="Reiniciar cronómetro"
+              aria-label="Reiniciar cronómetro"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Botón para abrir/cerrar notas del moderador de la diapositiva actual -->
+          <button
+            id="btn-toggle-notes"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium border border-stone-200 bg-white text-ink hover:border-accent hover:text-accent transition-all shadow-sm"
+            title="Mostrar/ocultar notas de esta diapositiva (G)"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span class="hidden md:inline">Guion en vivo</span>
+          </button>
+
+          <!-- Botón para abrir el documento completo del guion (para leer, copiar o imprimir) -->
+          <button
+            id="btn-full-script"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-ink text-white hover:bg-ink/90 transition-all shadow-sm"
+            title="Ver, copiar o imprimir el guion completo de la mesa redonda"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span class="hidden sm:inline">Guion completo</span>
+          </button>
+
+          <!-- Pantalla completa -->
+          <button
+            id="btn-fullscreen"
+            type="button"
+            class="hidden sm:flex items-center justify-center p-2 rounded-xl border border-stone-200 bg-white text-muted hover:text-ink hover:border-stone-300 transition-colors shadow-sm"
+            title="Pantalla completa (F)"
+            aria-label="Pantalla completa"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de progreso fina -->
+      <div class="w-full h-1 bg-stone-200/70 mt-3 rounded-full overflow-hidden max-w-7xl mx-auto">
+        <div id="progress-bar" class="h-full bg-accent transition-all duration-300 rounded-full" style="width: 7%;"></div>
+      </div>
+    </header>
+
+    <!-- Área principal: Diapositiva proyectable + Panel lateral opcional del moderador -->
+    <main class="flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 gap-6">
+
+      <!-- Escenario de la diapositiva -->
+      <section
+        id="slide-stage"
+        class="flex-1 flex flex-col justify-center bg-white border border-stone-200/90 rounded-3xl shadow-sm px-6 sm:px-10 md:px-14 py-8 sm:py-12 min-h-[62vh] relative overflow-hidden"
+      >
+        <!-- Contenido dinámico inyectado por JS -->
+        <div id="slide-content" class="w-full slide-enter"></div>
+      </section>
+
+      <!-- Panel lateral del Guion en Vivo (oculto por defecto para proyectar limpio) -->
+      <aside
+        id="notes-panel"
+        class="hidden w-full lg:w-[370px] xl:w-[400px] shrink-0 bg-white border border-stone-200 rounded-3xl shadow-sm p-5 sm:p-6 flex-col max-h-[75vh] overflow-y-auto custom-scroll"
+      >
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-accent">Guía del moderador</span>
+            <p id="note-timing" class="text-xs font-medium text-muted mt-0.5"></p>
+          </div>
+          <button
+            id="btn-close-notes"
+            type="button"
+            class="p-1.5 rounded-xl text-muted hover:text-ink hover:bg-stone-100 transition-colors"
+            aria-label="Cerrar panel de notas"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="notes-body" class="space-y-4 text-sm text-ink leading-relaxed"></div>
+      </aside>
+    </main>
+
+    <!-- Barra inferior de navegación -->
+    <footer class="sticky bottom-0 z-20 bg-canvas/95 backdrop-blur-md border-t border-stone-200/80 px-4 sm:px-6 py-3">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+        <!-- Botón Anterior -->
+        <button
+          id="btn-prev"
+          type="button"
+          class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-stone-200 text-ink font-medium text-sm hover:border-ink/40 disabled:opacity-35 disabled:cursor-not-allowed transition-all shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Anterior</span>
+        </button>
+
+        <!-- Indicador de puntos / número de diapositiva -->
+        <div class="flex flex-col items-center gap-1">
+          <div id="slide-dots" class="hidden sm:flex items-center gap-1.5"></div>
+          <span id="slide-counter" class="text-xs font-semibold text-muted tracking-wide">1 / 14</span>
+        </div>
+
+        <!-- Botón Siguiente -->
+        <button
+          id="btn-next"
+          type="button"
+          class="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-ink text-white font-medium text-sm hover:bg-ink/90 disabled:opacity-35 disabled:cursor-not-allowed transition-all shadow-sm"
+        >
+          <span>Siguiente</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal: Índice visual de diapositivas -->
+  <div id="overview-modal" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-canvas border border-stone-200 rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-white border-b border-stone-200">
+        <div>
+          <h2 class="text-lg font-bold text-ink">Mapa de la sesión (14 diapositivas)</h2>
+          <p class="text-xs text-muted">Haz clic en cualquier bloque para saltar al instante durante el debate.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-print-slides"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-ink hover:border-accent hover:text-accent transition-colors"
+          >
+            Imprimir / PDF diapositivas
+          </button>
+          <button id="btn-close-overview" type="button" class="p-2 rounded-xl hover:bg-stone-100 text-muted hover:text-ink">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="overview-grid" class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 overflow-y-auto custom-scroll"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Guion Completo del Moderador (para estudiar, repartirse roles entre los 3, copiar o imprimir) -->
+  <div id="script-modal" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-canvas border border-stone-200 rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-white border-b border-stone-200">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-accent">Documento de apoyo · 60 min</span>
+          <h2 class="text-lg font-bold text-ink">Guion de Mesa Redonda (3 Moderadores)</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-copy-script"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-stone-200 bg-white text-ink hover:border-accent hover:text-accent transition-colors"
+          >
+            Copiar texto
+          </button>
+          <button
+            id="btn-print-script"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-accent text-white hover:bg-accent/90 transition-colors"
+          >
+            Imprimir / Guardar PDF
+          </button>
+          <button id="btn-close-script" type="button" class="p-2 rounded-xl hover:bg-stone-100 text-muted hover:text-ink">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="full-script-content" class="p-6 sm:p-8 overflow-y-auto custom-scroll space-y-6 bg-canvas"></div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast (sin usar nunca alert()) -->
+  <div
+    id="toast"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-ink text-white text-xs sm:text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"
+  >
+    Acción realizada
+  </div>
+
+  <!-- Contenedores ocultos dedicados a la impresión limpia en PDF -->
+  <div id="print-script-container" class="hidden p-8 text-ink"></div>
+  <div id="print-slides-container" class="hidden"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * DATOS COMPLETOS DE LA PRESENTACIÓN Y GUION DE LOS 3 MODERADORES
+     * =========================================================================
+     * Cada objeto define:
+     * - id: número de diapositiva
+     * - shortTitle: título breve para el índice y cabecera
+     * - block: bloque temático
+     * - timing: marca de tiempo recomendada (total 60 minutos)
+     * - render(): devuelve el HTML limpio y minimalista de la diapositiva
+     * - guide: notas estructuradas para los 3 moderadores (qué decir, reparto,
+     *          pregunta para los compañeros y alertas/mitos a desmontar)
+     */
+
+    const RESOURCES = {
+      radiografia: {
+        title: 'Radiografía Financiera',
+        subtitle: 'Creada por Cristian y Raúl',
+        url: 'https://salud.thechillfinance.es/',
+        desc: 'Evalúa en minutos tus ratios de ahorro, deuda y colchón de emergencia.'
+      },
+      patrimonio: {
+        title: 'Gestión de Patrimonio y Radiografía',
+        subtitle: 'App inspirada en la herramienta anterior',
+        url: 'https://finanzas-personales-sepia-six.vercel.app/',
+        desc: 'Centraliza tu foto financiera y haz seguimiento ordenado de tu patrimonio.'
+      }
+    };
+
+    const SLIDES = [
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 1: PORTADA
+      // -----------------------------------------------------------------------
+      {
+        id: 1,
+        shortTitle: 'Portada',
+        block: 'Inicio',
+        timing: 'Min 00:00 – 01:00 (1 min)',
+        render: () => `
+          <div class="flex flex-col justify-between min-h-[54vh] py-2">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accentSoft text-accent text-xs font-bold uppercase tracking-widest">
+                Mesa Redonda · 60 Minutos
+              </span>
+              <h1 class="mt-6 text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-ink leading-[1.08]">
+                Economía Básica<br />
+                <span class="text-accent">Parte 2: Invertir en paz</span>
+              </h1>
+              <p class="mt-5 text-lg sm:text-xl text-muted max-w-2xl leading-relaxed font-normal">
+                Cómo hacer crecer tus ahorros con sentido común, buscando estabilidad y rentabilidad sin perder el sueño.
+              </p>
+            </div>
+
+            <!-- Línea de tiempo punteada naranja idéntica en estilo a la Parte 1 -->
+            <div class="mt-12 pt-8 border-t border-stone-100">
+              <div class="relative">
+                <div class="hidden sm:block absolute left-4 right-4 top-1/2 -translate-y-1/2 h-1 timeline-dashed"></div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 relative z-10">
+                  ${[
+                    { label: 'Repaso Parte 1', pos: 'top' },
+                    { label: 'Mapa del riesgo', pos: 'bottom' },
+                    { label: 'Inversión tranquila', pos: 'top' },
+                    { label: 'Riesgo y ruido', pos: 'bottom' },
+                    { label: 'Impuestos y cierre', pos: 'top' }
+                  ].map((step, i) => `
+                    <div class="flex sm:flex-col items-center gap-2.5 sm:gap-2 text-left sm:text-center">
+                      <span class="w-3.5 h-3.5 rounded-full bg-accent ring-4 ring-white shadow-sm shrink-0"></span>
+                      <span class="text-xs sm:text-sm font-semibold text-ink leading-snug">${step.label}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Romper el hielo, marcar el tono cercano de charla entre compañeros y alinear expectativas.',
+          say: [
+            'Bienvenidos a la Parte 2. En la Parte 1 nos centramos en poner orden en casa; hoy damos el siguiente paso: qué hacer con el dinero que ya ahorramos.',
+            'El titular lo dice todo: "Invertir para dormir en paz". No venimos a hablar de pelotazos ni de hacerse rico el mes que viene, sino de sentido común.',
+            'Hoy cambiamos el formato: somos tres moderando esta mesa redonda, pero el micrófono es de todos. Interrumpid, preguntad y compartid experiencias cuando queráis.'
+          ],
+          roles: 'Moderador 1 abre la sesión (30 seg) y presenta brevemente a Moderador 2 y Moderador 3 explicando que cada uno aportará su punto de vista y experiencia.',
+          question: 'Rápido a mano alzada: ¿cuántos de los que estáis hoy pudisteis ver la Parte 1 y cuántos ya invertís en algún producto?',
+          watchOut: 'Mantener el arranque ágil (1 minuto) para llegar con margen a los debates de cada producto.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 2: REGLAS DE LA MESA Y DISCLAIMER
+      // -----------------------------------------------------------------------
+      {
+        id: 2,
+        shortTitle: 'Reglas del debate',
+        block: 'Inicio',
+        timing: 'Min 01:00 – 03:00 (2 min)',
+        render: () => `
+          <div class="max-w-4xl mx-auto">
+            <span class="text-xs font-bold uppercase tracking-widest text-accent">Antes de abrir debate</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              Tres reglas sencillas para hoy
+            </h2>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/90">
+                <div class="w-9 h-9 rounded-xl bg-accentSoft text-accent font-bold flex items-center justify-center text-sm">01</div>
+                <h3 class="mt-4 text-lg font-bold text-ink">Educación, no consejo</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed">
+                  Compartimos criterios y experiencias personales. Nada de lo hablado hoy es asesoramiento financiero ni recomendación de compra.
+                </p>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/90">
+                <div class="w-9 h-9 rounded-xl bg-accentSoft text-accent font-bold flex items-center justify-center text-sm">02</div>
+                <h3 class="mt-4 text-lg font-bold text-ink">Conversación abierta</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed">
+                  No hay preguntas tontas. Cualquier compañero puede intervenir, discrepar o contar qué le ha funcionado (y qué no).
+                </p>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/90">
+                <div class="w-9 h-9 rounded-xl bg-accentSoft text-accent font-bold flex items-center justify-center text-sm">03</div>
+                <h3 class="mt-4 text-lg font-bold text-ink">Criterio propio</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed">
+                  El objetivo no es copiar la cartera de nadie, sino entender los riesgos para elegir lo que encaje con tu vida y tu estómago.
+                </p>
+              </div>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Dejar claro el disclaimer legal/ético y quitar la vergüenza a preguntar.',
+          say: [
+            'Antes de entrar en materia, un aviso importante: ninguno somos vuestro asesor financiero ni vamos a decir "compra esto mañana". Esto es cultura financiera entre compañeros.',
+            'Además, en inversión casi nunca hay una única verdad absoluta: lo que a uno le deja dormir feliz, a otro le quita el sueño. Por eso somos tres debatiendo y por eso queremos escucharos.'
+          ],
+          roles: 'Moderador 2 lee el disclaimer en tono natural y cercano, sin sonar robótico. Moderador 3 anima a compartir también errores pasados ("de los fallos se aprende más").',
+          question: '¿Alguien viene hoy con una duda concreta en la cabeza que quiera que toquemos sí o sí?',
+          watchOut: 'Si alguien pide opinión sobre una acción concreta o cuánto meter, reconducirlo al concepto general (riesgo, horizonte, diversificación).'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 3: REPASO EXPRESS PARTE 1 (5-8 MIN)
+      // -----------------------------------------------------------------------
+      {
+        id: 3,
+        shortTitle: 'Repaso Parte 1',
+        block: 'Punto de partida',
+        timing: 'Min 03:00 – 10:00 (7 min)',
+        render: () => `
+          <div class="max-w-5xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-widest text-accent">Resumen Parte 1 · Punto de partida</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-ink text-xs font-semibold">Supuesto base para hoy</span>
+            </div>
+
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              Orden antes que rentabilidad
+            </h2>
+            <p class="mt-2 text-base text-muted max-w-3xl">
+              Para la conversación de hoy partimos del supuesto de que ya tienes resuelta tu salud financiera básica:
+            </p>
+
+            <!-- Checklist visual de los pilares de la Parte 1 -->
+            <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              ${[
+                { num: '1', title: 'Foto clara', desc: 'Sabes cuánto entra y a dónde va tu dinero.' },
+                { num: '2', title: 'Gastos previstos', desc: 'Los anuales no te pillan por sorpresa.' },
+                { num: '3', title: 'Deuda controlada', desc: 'Sin asfixia ni cuotas que coman tu margen.' },
+                { num: '4', title: 'Colchón listo', desc: 'Meses de tranquilidad frente a imprevistos.' },
+                { num: '5', title: 'Ahorro mensual', desc: 'Excedente constante que no necesitas hoy.' }
+              ].map(item => `
+                <div class="p-4 rounded-2xl bg-canvas border border-stone-200 flex flex-col justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-accent text-white text-xs font-bold flex items-center justify-center shrink-0">✓</span>
+                    <h3 class="text-sm font-bold text-ink">${item.title}</h3>
+                  </div>
+                  <p class="mt-2.5 text-xs text-muted leading-relaxed">${item.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Cita puente de la Parte 1 -->
+            <div class="mt-7 p-5 rounded-2xl bg-accentSoft/70 border border-accent/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-sm sm:text-base font-medium text-ink">
+                “La inversión financiera <strong class="text-accent">nunca arregla</strong> una economía personal desordenada. Y recuerda: tu primera gran inversión sigues siendo tú.”
+              </p>
+              <span class="text-xs font-bold uppercase tracking-wider text-accent shrink-0">Regla de oro · Parte 1</span>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Hacer el repaso de 5-7 min de la Parte 1 y dejar meridianamente claro el supuesto de partida.',
+          say: [
+            'En la Parte 1 vimos que la salud financiera no es hacerse rico, sino tener claridad y margen de maniobra. Revisamos 6 termómetros: ingresos, gastos, colchón de emergencia, ratio de deuda, ratio de ahorro y capacidad de reacción.',
+            'También vimos los 5 escenarios típicos donde falla la gente: desde gastos hormiga hasta la inflación del estilo de vida o no prorratear los seguros y vacaciones.',
+            'AVISO CLAVE PARA HOY: en esta mesa redonda vamos a dar por hecho que ya estamos en este punto —es decir, cuentas ordenadas, sin deudas tóxicas, colchón de emergencia cubierto y un ahorro mensual que no vamos a necesitar mañana—.',
+            'Si alguien todavía está construyendo esa base, ¡genial que esté aquí para aprender!, pero que no sienta ninguna prisa por invertir todavía. Primero estabilidad, luego rentabilidad.'
+          ],
+          roles: 'Moderador 1 hace el resumen rápido de los 5 checks (3 min). Moderador 2 recalca por qué el colchón NO se invierte en bolsa (2 min). Moderador 3 abre 1-2 min por si alguien quiere comentar algo de la Parte 1.',
+          question: 'De quienes hicisteis la foto financiera tras la Parte 1, ¿cuál fue la mayor sorpresa al ver vuestros números reales?',
+          watchOut: 'Controlar el reloj aquí: no alargar el repaso más allá del minuto 10 para no comerse el tiempo de los productos.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 4: TABLA COMPARATIVA RENTABILIDAD / RIESGO (INTERACTIVA)
+      // -----------------------------------------------------------------------
+      {
+        id: 4,
+        shortTitle: 'Mapa Rentabilidad vs. Riesgo',
+        block: 'Visión global',
+        timing: 'Min 10:00 – 15:00 (5 min)',
+        render: () => `
+          <div class="w-full">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-accent">El mapa completo · Ordenado por riesgo</span>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                  No todo sirve para lo mismo
+                </h2>
+              </div>
+              <span class="text-xs text-muted bg-stone-100 px-3 py-1.5 rounded-xl">
+                Haz clic en cualquier fila para ir directo a su debate
+              </span>
+            </div>
+
+            <div class="mt-5 overflow-x-auto rounded-2xl border border-stone-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-stone-50 border-b border-stone-200 text-muted uppercase text-[11px] tracking-wider">
+                    <th class="py-2.5 px-3.5 font-semibold">Vehículo / Actividad</th>
+                    <th class="py-2.5 px-3 font-semibold">Zona</th>
+                    <th class="py-2.5 px-3 font-semibold">Riesgo</th>
+                    <th class="py-2.5 px-3 font-semibold hidden md:table-cell">Rentabilidad potencial</th>
+                    <th class="py-2.5 px-3 font-semibold hidden sm:table-cell">Horizonte ideal</th>
+                    <th class="py-2.5 px-3.5 font-semibold">¿Te deja dormir?</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100 bg-white">
+                  ${[
+                    { name: 'Cuentas remuneradas', zone: 'Estabilidad', zCol: 'bg-teal-50 text-teal-800', risk: 'Muy bajo', ret: 'Baja (similar a tipos)', hor: 'Corto / Colchón', sleep: 'Máxima calma', target: 5 },
+                    { name: 'Bonos (Renta Fija)', zone: 'Estabilidad', zCol: 'bg-teal-50 text-teal-800', risk: 'Bajo – Medio', ret: 'Moderada', hor: '1 – 5+ años', sleep: 'Alta (si entiendes plazos)', target: 6 },
+                    { name: 'Fondos de inversión', zone: 'Crecimiento', zCol: 'bg-accentSoft text-accent', risk: 'Medio (según tipo)', ret: 'Media – Alta (L/P)', hor: '5 – 10+ años', sleep: 'Muy buena (diversificado)', target: 7 },
+                    { name: 'ETFs', zone: 'Crecimiento', zCol: 'bg-accentSoft text-accent', risk: 'Medio (según índice)', ret: 'Media – Alta (L/P)', hor: '5 – 10+ años', sleep: 'Muy buena (sencillez)', target: 7 },
+                    { name: 'Acciones individuales', zone: 'Crecimiento', zCol: 'bg-accentSoft text-accent', risk: 'Medio – Alto', ret: 'Alta (con dispersión)', hor: '5 – 10+ años', sleep: 'Media (requiere estudio)', target: 8 },
+                    { name: 'Mercados privados', zone: 'Riesgo / Ilíquido', zCol: 'bg-rose-50 text-rose-800', risk: 'Alto', ret: 'Alta (incierta)', hor: '7 – 10+ años (ilíquido)', sleep: 'Baja si necesitas liquidez', target: 9 },
+                    { name: 'Criptomonedas', zone: 'Alta volatilidad', zCol: 'bg-rose-50 text-rose-800', risk: 'Muy alto', ret: 'Muy variable', hor: 'Largo / Especulativo', sleep: 'Solo con % pequeño', target: 10 },
+                    { name: 'Futuros / Cortos / Trading', zone: 'Especulación', zCol: 'bg-rose-100 text-rose-900', risk: 'Extremo', ret: 'Asimétrica (pérdidas > capital)', hor: 'Minutos – Meses', sleep: 'No es para dormir en paz', target: 11 }
+                  ].map(row => `
+                    <tr
+                      onclick="goToSlide(${row.target - 1})"
+                      class="hover:bg-accentSoft/40 cursor-pointer transition-colors group"
+                    >
+                      <td class="py-2.5 px-3.5 font-semibold text-ink group-hover:text-accent">${row.name}</td>
+                      <td class="py-2.5 px-3">
+                        <span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-semibold ${row.zCol}">${row.zone}</span>
+                      </td>
+                      <td class="py-2.5 px-3 font-medium text-ink">${row.risk}</td>
+                      <td class="py-2.5 px-3 text-muted hidden md:table-cell">${row.ret}</td>
+                      <td class="py-2.5 px-3 text-muted hidden sm:table-cell">${row.hor}</td>
+                      <td class="py-2.5 px-3.5 text-muted">${row.sleep}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <p class="mt-3 text-xs text-muted">
+              Principio universal: <strong class="text-ink">no existe rentabilidad alta sin riesgo, plazo o falta de liquidez.</strong> Si te prometen lo contrario, desconfía.
+            </p>
+          </div>
+        `,
+        guide: {
+          objective: 'Dar una foto aérea antes de bajar al barro, ordenando todos los temas de menor a mayor riesgo.',
+          say: [
+            'Antes de debatir cada opción una por una, aquí tenéis el mapa completo ordenado de más tranquilo a más arriesgado.',
+            'Fijaos en los tres colores: en verde/teal la zona de estabilidad (proteger y aparcar dinero); en naranja el motor clásico de crecimiento a largo plazo; y en rojo la zona de alta volatilidad, iliquidez o especulación pura.',
+            'La gran lección de esta tabla: rentabilidad y riesgo siempre viajan juntos. Nadie regala duros a cuatro pesetas.'
+          ],
+          roles: 'Moderador 3 presenta el mapa y explica el eje rentabilidad-riesgo-liquidez. Moderador 1 y 2 señalan brevemente dónde suele empezar la mayoría (zona verde/naranja) y dónde suele quemarse la gente por empezar la casa por el tejado (zona roja).',
+          question: 'Mirando esta escalera, ¿qué escalón os genera más curiosidad o más respeto hoy?',
+          watchOut: 'No explicar todavía cada fila en detalle: solo presentar el esquema para ir abriendo cada cajón en las siguientes diapositivas.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 5: CUENTAS REMUNERADAS
+      // -----------------------------------------------------------------------
+      {
+        id: 5,
+        shortTitle: 'Cuentas remuneradas',
+        block: 'Zona Estabilidad',
+        timing: 'Min 15:00 – 19:00 (4 min)',
+        render: () => `
+          <div class="max-w-4xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold uppercase tracking-wider">Zona Estabilidad · Riesgo Muy Bajo</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Liquidez inmediata</span>
+            </div>
+
+            <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+              Cuentas remuneradas
+            </h2>
+            <p class="mt-3 text-lg text-muted max-w-2xl">
+              El aparcamiento inteligente: tu dinero disponible al instante mientras frena el golpe de la inflación.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-teal-700">Para qué sirve</span>
+                <p class="mt-2 text-sm text-ink font-medium">Colchón de emergencia y metas a corto plazo (viaje, entrada de vivienda, impuestos).</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-teal-700">Lo mejor</span>
+                <p class="mt-2 text-sm text-ink font-medium">Disponibilidad 24/7, cero sustos y cobertura del Fondo de Garantía de Depósitos (hasta 100.000 €).</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-accent">El límite</span>
+                <p class="mt-2 text-sm text-ink font-medium">El tipo varía según el BCE. Protege, pero rara vez hace crecer tu patrimonio a largo plazo.</p>
+              </div>
+            </div>
+
+            <div class="mt-8 p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
+              <p class="mt-1 text-base font-semibold text-ink">
+                ¿Cuánto dinero tiene sentido dejar parado en el banco por pura paz mental… y a partir de qué cifra empieza a perder poder adquisitivo?
+              </p>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Explicar el primer peldaño sin fricción: cómo poner a trabajar el colchón sin asumir riesgo.',
+          say: [
+            'Empezamos por lo más sencillo: la cuenta remunerada (y sus primos, los depósitos y fondos monetarios). Es el sitio natural para el colchón de emergencia que vimos en la Parte 1.',
+            'No te va a hacer rico, porque el interés sube o baja al ritmo de los tipos del Banco Central Europeo, pero te evita tener miles de euros al 0% en la cuenta corriente de siempre.',
+            'Clave práctica: mirar si tiene condiciones ocultas (nómina, límite máximo remunerado, comisiones) y confirmar que está bajo el Fondo de Garantía de Depósitos europeo.'
+          ],
+          roles: 'Moderador 1 explica el concepto y el límite de los 100.000 € del FGD. Moderador 2 comenta el error típico de dejar 50.000 € "por si acaso" en cuenta corriente perdiendo inflación año tras año.',
+          question: '¿Quién tiene hoy su colchón en una cuenta que paga algo y a quién todavía le da pereza moverlo del banco de toda la vida?',
+          watchOut: 'Evitar convertir el debate en una comparativa de bancos concretos con promociones pasajeras; centrarse en qué mirar (TAE real, liquidez, sin ataduras).'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 6: BONOS (RENTA FIJA)
+      // -----------------------------------------------------------------------
+      {
+        id: 6,
+        shortTitle: 'Bonos (Renta Fija)',
+        block: 'Zona Estabilidad',
+        timing: 'Min 19:00 – 23:00 (4 min)',
+        render: () => `
+          <div class="max-w-4xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold uppercase tracking-wider">Zona Estabilidad · Riesgo Bajo–Medio</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Prestar capital</span>
+            </div>
+
+            <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+              Bonos <span class="text-muted font-normal">(Renta Fija)</span>
+            </h2>
+            <p class="mt-3 text-lg text-muted max-w-2xl">
+              En vez de ser dueño, eres el prestamista: prestas dinero a un Estado (Letras, Bonos) o a una empresa a cambio de intereses.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="p-6 rounded-2xl bg-canvas border border-stone-200">
+                <h3 class="text-base font-bold text-ink">Tipos principales</h3>
+                <ul class="mt-3 space-y-2 text-sm text-muted">
+                  <li class="flex items-start gap-2"><span class="text-accent font-bold">•</span><span><strong class="text-ink">Deuda pública:</strong> Letras del Tesoro, bonos soberanos (menor riesgo).</span></li>
+                  <li class="flex items-start gap-2"><span class="text-accent font-bold">•</span><span><strong class="text-ink">Deuda corporativa:</strong> Empresas solventes vs. alto rendimiento (más riesgo).</span></li>
+                </ul>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-accentSoft/60 border border-accent/20">
+                <h3 class="text-base font-bold text-ink">El gran mito: ¿por qué puede bajar?</h3>
+                <p class="mt-2.5 text-sm text-ink/85 leading-relaxed">
+                  “Fija” significa que conoces las reglas del cupón, <strong>no que su precio no se mueva</strong>. Si suben los tipos de interés y vendes antes del vencimiento, tu bono puede valer menos.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-7 p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
+              <p class="mt-1 text-base font-semibold text-ink">
+                ¿Cuándo compensa usar Letras del Tesoro o renta fija como “amortiguador” frente a ir 100% a bolsa?
+              </p>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Aclarar qué es un bono y desmontar el mito de que la Renta Fija nunca pierde dinero.',
+          say: [
+            'Cuando compras un bono (como las famosas Letras del Tesoro que vimos en las noticias con colas en el Banco de España), le estás prestando dinero a un Gobierno o a una empresa a cambio de un interés pactado.',
+            'Su función en una cartera tranquila es hacer de amortiguador cuando la bolsa tiembla.',
+            'Pero ojo al nombre engañoso: "Renta Fija" no significa rentabilidad fija cada día. Si compras un bono a 10 años al 2% y mañana salen bonos nuevos al 4%, si quieres vender el tuyo antes de tiempo tendrás que rebajarle el precio. Eso pasó en 2022 y pilló por sorpresa a mucha gente conservadora.'
+          ],
+          roles: 'Moderador 2 explica la diferencia entre prestar (bono) y ser dueño (acción). Moderador 3 cuenta el ejemplo sencillo del bono al 2% vs 4% para que se entienda la sensibilidad a los tipos de interés.',
+          question: '¿Alguien recuerda el susto de la renta fija en 2022 o ha comprado alguna vez Letras del Tesoro directamente?',
+          watchOut: 'No meterse en fórmulas de duración modificada ni curvas de tipos; con el ejemplo del 2% vs 4% queda clarísimo.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 7: FONDOS DE INVERSIÓN Y ETFs
+      // -----------------------------------------------------------------------
+      {
+        id: 7,
+        shortTitle: 'Fondos de inversión y ETFs',
+        block: 'Zona Crecimiento',
+        timing: 'Min 23:00 – 31:00 (8 min)',
+        render: () => `
+          <div class="max-w-5xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold uppercase tracking-wider">Zona Crecimiento · El corazón del inversor tranquilo</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Diversificación automática</span>
+            </div>
+
+            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              Fondos de Inversión vs. ETFs
+            </h2>
+            <p class="mt-2 text-base sm:text-lg text-muted max-w-3xl">
+              En lugar de buscar la aguja en el pajar, compras todo el pajar: cientos o miles de empresas en un solo clic.
+            </p>
+
+            <!-- Comparativa limpia cara a cara -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="p-6 rounded-2xl bg-canvas border border-stone-200">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xl font-bold text-ink">Fondos de Inversión</h3>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800">Ventaja fiscal ES</span>
+                </div>
+                <ul class="mt-4 space-y-2.5 text-sm text-muted">
+                  <li><strong class="text-ink">Gestión activa o indexada:</strong> un gestor elige o replica un índice (ej. MSCI World).</li>
+                  <li><strong class="text-ink">Operativa:</strong> compras/vendes a precio de cierre diario. Fáciles de automatizar cada mes.</li>
+                  <li><strong class="text-ink">Traspaso en España:</strong> puedes cambiar de un fondo a otro <strong>sin pagar impuestos</strong> en ese momento.</li>
+                </ul>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-canvas border border-stone-200">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xl font-bold text-ink">ETFs <span class="text-sm font-normal text-muted">(Fondos cotizados)</span></h3>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-stone-200/70 text-ink">Flexibilidad</span>
+                </div>
+                <ul class="mt-4 space-y-2.5 text-sm text-muted">
+                  <li><strong class="text-ink">Casi siempre indexados:</strong> replican índices globales, sectores, oro o bonos con comisiones mínimas.</li>
+                  <li><strong class="text-ink">Operativa:</strong> cotizan en tiempo real como una acción (puede haber comisión de bróker).</li>
+                  <li><strong class="text-ink">Fiscalidad en España:</strong> si vendes para cambiar a otro ETF, tributas por la ganancia.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
+              <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
+                Gestión indexada (“aburrida” y barata) frente a gestión activa (“intentar batir al mercado”): ¿con cuál dormís mejor?
+              </p>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Dedicarle el bloque estrella de la sesión (8 min): explicar por qué fondos indexados y ETFs son la base de la inversión tranquila.',
+          say: [
+            'Llegamos probablemente a la diapositiva más útil de la tarde si el objetivo es invertir con tranquilidad y sin dedicarle horas.',
+            'Tanto un Fondo como un ETF son "cestas": con 100 € al mes puedes ser dueño de un trocito de las 1.500 mayores empresas del mundo. Si una quiebra, ni te enteras.',
+            'Aquí hay dos grandes debates: primero, gestión activa (pagar más comisiones a un gestor para que intente hacerlo mejor que la media) vs. gestión indexada (copiar el mercado con comisiones mínimas). Estadísticamente, a 10-15 años la mayoría de fondos activos caros pierden contra el índice.',
+            'Segundo debate, muy de España: Fondos vs. ETFs. Se parecen muchísimo, pero en España los fondos traspasables tienen el superpoder de poder mover el dinero de uno a otro sin pasar por Hacienda. En cambio, los ETFs tienen muchísima oferta y comisiones bajísimas, pero tributan cada vez que vendes.'
+          ],
+          roles: 'Moderador 1 explica el concepto de "cesta" y el DCA (aportar cada mes sin mirar noticias). Moderador 2 compara gestión activa vs indexada (comisiones del 2% vs 0,15%). Moderador 3 señala la diferencia práctica Fondo vs ETF en España.',
+          question: 'Si pudierais automatizar una aportación mensual y no mirarla en 10 años, ¿qué es lo que más miedo os daría: una caída del -25% en bolsa o no elegir el fondo perfecto?',
+          watchOut: 'Este es el punto donde suele haber más participación; dejad que los compañeros pregunten sobre comisiones, roboadvisors o bancos tradicionales.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 8: ACCIONES INDIVIDUALES
+      // -----------------------------------------------------------------------
+      {
+        id: 8,
+        shortTitle: 'Acciones',
+        block: 'Zona Crecimiento',
+        timing: 'Min 31:00 – 35:00 (4 min)',
+        render: () => `
+          <div class="max-w-4xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold uppercase tracking-wider">Zona Crecimiento · Riesgo Medio–Alto</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Renta variable directa</span>
+            </div>
+
+            <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+              Acciones individuales
+            </h2>
+            <p class="mt-3 text-lg text-muted max-w-2xl">
+              Ser copropietario directo de una empresa concreta. Ganas si el negocio crece (subida de precio y/o dividendos).
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="p-6 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-teal-700">El atractivo</span>
+                <ul class="mt-3 space-y-2 text-sm text-muted">
+                  <li>• Eliges exactamente qué empresas quieres tener.</li>
+                  <li>• Sin comisión anual de gestión de un fondo.</li>
+                  <li>• Posibilidad de batir al mercado si aciertas negocios excelentes.</li>
+                </ul>
+              </div>
+              <div class="p-6 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-rose-700">La factura invisible</span>
+                <ul class="mt-3 space-y-2 text-sm text-muted">
+                  <li>• Riesgo concentrado: hasta empresas gigantes pueden caer y no volver.</li>
+                  <li>• Exige tiempo, análisis y mucha disciplina emocional.</li>
+                  <li>• Sesgo familiar: “me gusta el producto” ≠ “es buena inversión”.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-7 p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
+              <p class="mt-1 text-base font-semibold text-ink">
+                ¿Es buena idea tener acciones de la empresa donde trabajas o de marcas que usas a diario?
+              </p>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Diferenciar entre invertir en el mercado global (fondos/ETFs) y elegir empresas sueltas (stock picking).',
+          say: [
+            'Comprar una acción es comprar un trocito real de un negocio: Apple, Inditex, Telefónica... Si a la empresa le va bien a largo plazo, tú ganas vía revalorización o dividendos.',
+            'El problema es que un índice global se "autolimpia" (las empresas que van mal salen y entran las ganadoras), pero si tú apuestas fuerte por una empresa concreta y se queda obsoleta (pensemos en Nokia o Kodak), esa pérdida puede ser permanente.',
+            'Además, invertir en acciones sueltas requiere tiempo de análisis y un control emocional alto para no vender en pánico cuando cae un 30%.'
+          ],
+          roles: 'Moderador 2 comenta el sesgo de invertir solo en marcas conocidas o en el propio sector laboral (doble riesgo si va mal el sector: salario + ahorros). Moderador 1 o 3 pueden comentar si alguno disfruta teniendo un % pequeño en acciones por aprendizaje.',
+          question: '¿Alguien ha comprado alguna vez una acción simplemente porque le encantaba la marca o porque salió en las noticias? ¿Cómo salió?',
+          watchOut: 'Muy buena pregunta para empleados: si tienen planes de acciones de empresa (ESPP / stock options), recordar la importancia de no concentrar todo su patrimonio en la misma empresa que les paga la nómina.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 9: MERCADOS PRIVADOS
+      // -----------------------------------------------------------------------
+      {
+        id: 9,
+        shortTitle: 'Mercados privados',
+        block: 'Zona Riesgo y Ruido',
+        timing: 'Min 35:00 – 39:00 (4 min)',
+        render: () => `
+          <div class="max-w-4xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold uppercase tracking-wider">Zona Riesgo · Ilíquido</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Fuera de bolsa</span>
+            </div>
+
+            <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+              Mercados privados
+            </h2>
+            <p class="mt-3 text-lg text-muted max-w-2xl">
+              Invertir en activos que no cotizan cada segundo en bolsa: startups, capital riesgo, deuda privada o proyectos inmobiliarios.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-ink">Ejemplos comunes</span>
+                <p class="mt-2 text-sm text-muted">Startups (equity crowdfunding), private equity, crowdlending inmobiliario o invertir en negocios locales.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-rose-700">El gran peaje: liquidez</span>
+                <p class="mt-2 text-sm text-muted">No hay botón de “vender hoy”. Tu dinero puede quedar bloqueado 5, 7 o 10 años hasta un evento de salida.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-rose-700">Asimetría y tasa de fallo</span>
+                <p class="mt-2 text-sm text-muted">Menos transparencia que en bolsa y alta probabilidad de pérdida total en proyectos tempranos.</p>
+              </div>
+            </div>
+
+            <div class="mt-7 p-5 rounded-2xl bg-white border-l-4 border-rose-600 shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Para debatir</span>
+              <p class="mt-1 text-base font-semibold text-ink">
+                ¿El hecho de no ver el precio moverse cada día aporta tranquilidad… o solo oculta el riesgo real?
+              </p>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Explicar qué son los mercados privados (hoy muy de moda en plataformas online) y advertir sobre la iliquidez.',
+          say: [
+            'Cruzamos a la zona roja del mapa. Hoy es muy fácil recibir anuncios de "invierte en esta startup desde 500 €" o "financia esta promoción inmobiliaria al 10%". Eso son mercados privados.',
+            'Pueden dar buenas rentabilidades y descorrelacionar, pero tienen dos grandes trampas para el inversor normal: primero, la iliquidez —si necesitas el dinero dentro de dos años, simplemente no puedes sacarlo—; segundo, la selección adversa: muchas veces al pequeño inversor le llegan los proyectos que los fondos grandes descartaron.',
+            'Regla de sentido común: nunca meter aquí dinero que vayas a necesitar ni sin tener antes bien cubierta tu base en activos líquidos.'
+          ],
+          roles: 'Moderador 3 introduce el bloque de mercados privados y la diferencia entre no ver volatilidad (porque no cotiza) y no tener riesgo. Moderador 1 añade el ejemplo del inmobiliario/crowdfunding.',
+          question: '¿Alguno ha probado plataformas de crowdfunding inmobiliario o de startups? ¿Cómo llevasteis el no poder sacar el dinero hasta el final?',
+          watchOut: 'Dejar claro que "no cotizar cada día" no significa que sea seguro; el riesgo simplemente se destapa al final.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 10: CRIPTOMONEDAS
+      // -----------------------------------------------------------------------
+      {
+        id: 10,
+        shortTitle: 'Criptomonedas',
+        block: 'Zona Riesgo y Ruido',
+        timing: 'Min 39:00 – 44:00 (5 min)',
+        render: () => `
+          <div class="max-w-4xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold uppercase tracking-wider">Zona Alta Volatilidad · Riesgo Muy Alto</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Mercado 24/7</span>
+            </div>
+
+            <h2 class="mt-4 text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+              Criptomonedas
+            </h2>
+            <p class="mt-3 text-lg text-muted max-w-2xl">
+              Activos digitales descentralizados. Gran narrativa tecnológica y financiera, pero con oscilaciones que ponen a prueba cualquier estómago.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-ink">No todo es lo mismo</span>
+                <p class="mt-2 text-sm text-muted">Gran diferencia entre activos consolidados (ej. Bitcoin/Ethereum) y miles de tokens especulativos que acaban en cero.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-rose-700">Volatilidad extrema</span>
+                <p class="mt-2 text-sm text-muted">Caídas históricas del -60% al -80% son habituales. Además, el mercado no cierra nunca (ni fines de semana).</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <span class="text-xs font-bold uppercase text-rose-700">Custodia y seguridad</span>
+                <p class="mt-2 text-sm text-muted">Riesgo de plataformas, estafas o pérdida de claves. La responsabilidad recae mucho más en ti.</p>
+              </div>
+            </div>
+
+            <div class="mt-7 p-5 rounded-2xl bg-white border-l-4 border-rose-600 shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Para debatir</span>
+              <p class="mt-1 text-base font-semibold text-ink">
+                Si alguien decide tener cripto en su cartera, ¿qué porcentaje máximo (0%, 2%, 5%...) te permitiría seguir durmiendo en paz si mañana cae a la mitad?
+              </p>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Abordar las criptomonedas sin fanatismo ni demonización: desde la gestión del riesgo y el tamaño de la posición.',
+          say: [
+            'Tema que siempre enciende cualquier mesa redonda: las criptomonedas. Aquí hay dos extremos igual de malos: pensar que es dinero mágico sin riesgo o ignorar que ya es un activo real presente en el mercado.',
+            'Lo primero es separar: no es lo mismo Bitcoin que la última "memecoin" de moda que puede desaparecer el martes.',
+            'Lo segundo es la regla de la almohada: en activos capaces de caer un 70%, lo que decide si duermes tranquilo no es adivinar el precio, sino el TAMAÑO. Si es un 0% o un 3% de tu patrimonio, una caída no te arruina la vida; si metes los ahorros de tu casa, no pegarás ojo.'
+          ],
+          roles: 'Aquí luce mucho el debate entre los 3 moderadores: si tenéis posturas distintas (uno más escéptico, otro con un pequeño % en BTC), ¡mostradlo con naturalidad! Enseña a los compañeros que hay matices.',
+          question: 'Sin decir cifras en euros: ¿quién lo ve como inversión a largo plazo, quién como pura especulación y quién prefiere no tocarlo ni con un palo?',
+          watchOut: 'Cortar rápido cualquier deriva hacia "qué moneda va a hacer un x10" o predicciones de precio; reconducir a gestión del riesgo y seguridad.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 11: FUTUROS, CORTOS Y TRADING
+      // -----------------------------------------------------------------------
+      {
+        id: 11,
+        shortTitle: 'Futuros, Cortos y Trading',
+        block: 'Zona Especulación',
+        timing: 'Min 44:00 – 49:00 (5 min)',
+        render: () => `
+          <div class="max-w-5xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-bold uppercase tracking-wider">Zona Especulación · Riesgo Extremo</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">No es inversión tranquila</span>
+            </div>
+
+            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              Futuros, Cortos y Trading
+            </h2>
+            <p class="mt-2 text-base sm:text-lg text-muted max-w-3xl">
+              Herramientas pensadas originalmente para cobertura profesional o especulación activa. Aquí no buscas dormir en paz.
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-canvas border border-rose-200/70">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 text-xs font-bold">Futuros</span>
+                <h3 class="mt-3 text-base font-bold text-ink">Contratos apalancados</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed">
+                  Acuerdo para comprar o vender un activo en una fecha futura. El apalancamiento multiplica ganancias… y puede hacerte perder <strong>más dinero del que pusiste</strong>.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-canvas border border-rose-200/70">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 text-xs font-bold">Ponerse en corto</span>
+                <h3 class="mt-3 text-base font-bold text-ink">Apostar a que algo cae</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed">
+                  Pides prestado un activo para venderlo y recomprarlo más barato. Tu ganancia máxima es del 100%, pero tu pérdida potencial es <strong>teóricamente ilimitada</strong>.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-canvas border border-rose-200/70">
+                <span class="inline-block px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 text-xs font-bold">Trading</span>
+                <h3 class="mt-3 text-base font-bold text-ink">Corto plazo y ruido</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed">
+                  Entrar y salir en minutos o días. Compites contra algoritmos e instituciones. Los datos regulatorios muestran que <strong>la gran mayoría de minoristas pierde dinero</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-ink text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-sm sm:text-base font-medium">
+                <strong class="text-accent">Invertir</strong> es paciencia y dejar que el tiempo trabaje por ti. <strong class="text-rose-300">Especular</strong> es un trabajo a tiempo completo (y muy difícil).
+              </p>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Explicar claramente qué significan estos tres términos que suenan en redes sociales y explicar por qué están en las antípodas de "dormir en paz".',
+          say: [
+            'Cerramos el recorrido de activos con las tres palabras que más salen en anuncios de YouTube e Instagram: futuros, ponerse en corto y trading.',
+            'FUTUROS: nacieron para que un agricultor o una aerolínea fijaran hoy el precio del trigo o del petróleo de dentro de 6 meses. Usados para especular con apalancamiento son dinamita: un movimiento pequeño en contra te liquida la cuenta.',
+            'PONERSE EN CORTO: ganas si una acción baja. Suena listo, pero las matemáticas van en tu contra: una acción solo puede caer hasta 0, pero puede subir un 500% o un 1.000% (además pagas intereses mientras esperas).',
+            'TRADING: comprar y vender a corto plazo mirando gráficos. Los propios brókers están obligados por ley en Europa a poner en su web el porcentaje de clientes minoristas que pierden dinero: suele rondar el 70%–85%. Y encima te roba tu bien más escaso: tu tiempo y tu foco.'
+          ],
+          roles: 'Moderador 1 explica Futuros y Cortos en 90 segundos con lenguaje llano. Moderador 2 desmonta el mito del "trading desde la playa" recordando el dato oficial de la CNMV/ESMA (70-85% pierde). Moderador 3 remata con la frase final: invertir ≠ especular.',
+          question: '¿Por qué creéis que el trading tiene tanto marketing en redes mientras casi nadie presume de llevar 15 años aportando a un fondo aburrido?',
+          watchOut: 'Mantener un tono respetuoso pero muy claro con el riesgo real de pérdida de capital y apalancamiento.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 12: FISCALIDAD EN ESPAÑA (SIN DRAMAS)
+      // -----------------------------------------------------------------------
+      {
+        id: 12,
+        shortTitle: 'Fiscalidad en España',
+        block: 'Impuestos',
+        timing: 'Min 49:00 – 53:00 (4 min)',
+        render: () => `
+          <div class="max-w-5xl mx-auto">
+            <span class="text-xs font-bold uppercase tracking-widest text-accent">Pincelada práctica · España</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              Fiscalidad básica (sin dolores de cabeza)
+            </h2>
+            <p class="mt-2 text-base text-muted max-w-3xl">
+              Los impuestos no deberían decidir tu estrategia, pero conocer 3 reglas te ahorra sustos y dinero.
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <div class="text-xs font-bold uppercase text-accent">Regla 1 · Base del ahorro</div>
+                <h3 class="mt-2 text-lg font-bold text-ink">Solo pagas si ganas</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed">
+                  Tributas por intereses, dividendos o ganancias <strong>cuando vendes</strong>. Tramos progresivos sobre el beneficio (aprox. del <strong>19%</strong> hasta 6.000 € al <strong>30%</strong> a partir de 300.000 €).
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-accentSoft/70 border border-accent/25">
+                <div class="text-xs font-bold uppercase text-accent">Regla 2 · La gran diferencia</div>
+                <h3 class="mt-2 text-lg font-bold text-ink">El traspaso de fondos</h3>
+                <p class="mt-2 text-sm text-ink/85 leading-relaxed">
+                  En España puedes mover dinero de un <strong>fondo de inversión</strong> a otro sin tributar hasta el reembolso final. En <strong>ETFs, acciones y criptos</strong>, cada venta o cambio tributa.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200">
+                <div class="text-xs font-bold uppercase text-accent">Regla 3 · Compensación</div>
+                <h3 class="mt-2 text-lg font-bold text-ink">Pérdidas y orden</h3>
+                <p class="mt-2 text-sm text-muted leading-relaxed">
+                  Si vendes con pérdidas, puedes compensarlas con ganancias (y tienes hasta 4 años). Ojo con brókers extranjeros: recuerda los modelos informativos si superas límites (ej. 50.000 €).
+                </p>
+              </div>
+            </div>
+
+            <p class="mt-5 text-xs text-muted">
+              * Orientativo para residentes fiscales en territorio común en España (puede variar en regímenes forales o cambios normativos).
+            </p>
+          </div>
+        `,
+        guide: {
+          objective: 'Quitar el miedo a Hacienda dando las 3 claves prácticas que realmente importan al pequeño inversor en España.',
+          say: [
+            'Mucha gente no invierte por miedo a "liarla con la declaración de la Renta". Vamos a simplificarlo en 3 ideas.',
+            'Primera: solo pagas impuestos por el BENEFICIO, no por lo que aportas, y solo cuando cobras intereses/dividendos o cuando vendes. Si ganas 1.000 €, pagas el 19% (190 €) y te quedas 810 € netos. Bendito problema pagar impuestos porque has ganado.',
+            'Segunda: la ventaja estrella de España son los fondos de inversión traspasables. Si en 5 años quieres bajar el riesgo de tu cartera pasando de un fondo de bolsa a uno de bonos, lo haces sin pagar peaje fiscal y sigues aprovechando el interés compuesto. Con ETFs, acciones o criptos (¡ojo, incluso cambiar una cripto por otra!), toca pasar por caja.',
+            'Tercera: si usas entidades españolas, casi todo sale volcado automático en el borrador de la Renta. Si usas brókers extranjeros, hay que meterlo a mano (y vigilar el Modelo 720 si tienes más de 50.000 € fuera).'
+          ],
+          roles: 'Moderador 2 expone las 3 reglas con calma. Moderador 1 añade el detalle práctico de "bróker español con datos volcados en el borrador vs bróker extranjero".',
+          question: '¿A alguien le había frenado alguna vez el tema de cómo declararlo luego en la Renta?',
+          watchOut: 'No entrar en casuística fiscal personal compleja (regla antiaplicación de 2 meses, País Vasco/Navarra al detalle); remitir a un asesor fiscal para casos particulares.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 13: LA SERIE CONTINÚA (PARTES 3 Y 4)
+      // -----------------------------------------------------------------------
+      {
+        id: 13,
+        shortTitle: 'Próximas sesiones',
+        block: 'Hoja de ruta',
+        timing: 'Min 53:00 – 55:00 (2 min)',
+        render: () => `
+          <div class="max-w-5xl mx-auto">
+            <span class="text-xs font-bold uppercase tracking-widest text-accent">La formación continúa</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              Hoja de ruta de la Serie de Finanzas
+            </h2>
+            <p class="mt-2 text-base text-muted max-w-2xl">
+              Hoy cerramos el bloque de inversión personal, pero el camino sigue con dos sesiones muy pegadas a nuestro día a día:
+            </p>
+
+            <!-- Línea de tiempo de las 4 sesiones estilo Parte 1 -->
+            <div class="mt-10 relative">
+              <div class="hidden md:block absolute left-8 right-8 top-6 h-1 timeline-dashed"></div>
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4 relative z-10">
+
+                <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 opacity-80">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-teal-600 ring-4 ring-white"></span>
+                    <span class="text-xs font-bold uppercase text-teal-700">Parte 1 · Hecha</span>
+                  </div>
+                  <h3 class="mt-3 text-base font-bold text-ink">Salud Financiera Real</h3>
+                  <p class="mt-1.5 text-xs text-muted">Foto financiera, gastos, deudas y colchón de emergencia.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-accentSoft border-2 border-accent shadow-sm">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-accent ring-4 ring-white"></span>
+                    <span class="text-xs font-bold uppercase text-accent">Parte 2 · Hoy</span>
+                  </div>
+                  <h3 class="mt-3 text-base font-bold text-ink">Invertir en paz</h3>
+                  <p class="mt-1.5 text-xs text-ink/80">De lo tranquilo a la especulación, riesgo y fiscalidad básica.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-stone-300 ring-4 ring-white"></span>
+                    <span class="text-xs font-bold uppercase text-muted">Parte 3 · Próxima</span>
+                  </div>
+                  <h3 class="mt-3 text-base font-bold text-ink">Economía de Empresa</h3>
+                  <p class="mt-1.5 text-xs text-muted">Cómo funciona un negocio por dentro: ingresos, costes, márgenes y caja.</p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-4 h-4 rounded-full bg-stone-300 ring-4 ring-white"></span>
+                    <span class="text-xs font-bold uppercase text-muted">Parte 4 · Próxima</span>
+                  </div>
+                  <h3 class="mt-3 text-base font-bold text-ink">Entiende tu Nómina</h3>
+                  <p class="mt-1.5 text-xs text-muted">Bruto vs. neto, IRPF, cotizaciones y cómo leer cada línea sin perderte.</p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Dar continuidad a la serie interna de la empresa y generar ganas para las Partes 3 y 4.',
+          say: [
+            'Antes de pasar a las últimas preguntas y dejaros los recursos en pantalla, os adelantamos cómo sigue esta serie interna.',
+            'En la Parte 3 hablaremos de Economía de Empresa: entender cómo se sostiene un negocio, qué diferencia hay entre facturar, tener margen y tener caja, y cómo impactan nuestras decisiones del día a día.',
+            'Y en la Parte 4 haremos una sesión súper práctica que pide todo el mundo: Entender tu nómina de arriba a abajo —bruto, neto, tramos de IRPF, Seguridad Social, pagas, retribución flexible—.'
+          ],
+          roles: 'Moderador 3 anuncia las Partes 3 y 4 y anima a proponer dudas concretas que quieran ver en esas sesiones.',
+          question: 'De cara a las sesiones de Economía de Empresa y Nómina, ¿qué es lo que siempre os ha costado entender y queréis que expliquemos sin tecnicismos?',
+          watchOut: 'Mantenerlo breve (2 min) para dejar 5 minutos limpios de preguntas abiertas con los QR visibles en pantalla.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 14: RECURSOS, CÓDIGOS QR Y DEBATE FINAL
+      // -----------------------------------------------------------------------
+      {
+        id: 14,
+        shortTitle: 'Recursos y Q&A',
+        block: 'Cierre',
+        timing: 'Min 55:00 – 60:00 (5 min)',
+        render: () => `
+          <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto">
+              <span class="text-xs font-bold uppercase tracking-widest text-accent">Cierre y preguntas abiertas</span>
+              <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+                La mejor inversión es la que te deja dormir en paz
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-muted">
+                Si quieres revisar tu punto de partida o empezar a ordenar tu patrimonio, aquí tienes las herramientas:
+              </p>
+            </div>
+
+            <!-- Tarjetas de recursos con QR generados en SVG -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              <!-- Recurso 1: Radiografía Financiera (Cristian y Raúl) -->
+              <div class="p-6 rounded-3xl bg-canvas border border-stone-200 flex flex-col sm:flex-row items-center gap-5">
+                <div id="qr-radiografia" class="w-32 h-32 shrink-0 bg-white p-2.5 rounded-2xl border border-stone-200 flex items-center justify-center shadow-sm"></div>
+                <div class="text-center sm:text-left">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Por Cristian y Raúl</span>
+                  <h3 class="mt-1 text-lg font-bold text-ink">${RESOURCES.radiografia.title}</h3>
+                  <p class="mt-1.5 text-xs text-muted leading-relaxed">${RESOURCES.radiografia.desc}</p>
+                  <a
+                    href="${RESOURCES.radiografia.url}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline break-all"
+                  >
+                    <span>salud.thechillfinance.es</span>
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Recurso 2: App Gestión de Patrimonio y Radiografía -->
+              <div class="p-6 rounded-3xl bg-canvas border border-stone-200 flex flex-col sm:flex-row items-center gap-5">
+                <div id="qr-patrimonio" class="w-32 h-32 shrink-0 bg-white p-2.5 rounded-2xl border border-stone-200 flex items-center justify-center shadow-sm"></div>
+                <div class="text-center sm:text-left">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Inspirada en la anterior</span>
+                  <h3 class="mt-1 text-lg font-bold text-ink">${RESOURCES.patrimonio.title}</h3>
+                  <p class="mt-1.5 text-xs text-muted leading-relaxed">${RESOURCES.patrimonio.desc}</p>
+                  <a
+                    href="${RESOURCES.patrimonio.url}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:underline break-all"
+                  >
+                    <span>finanzas-personales-sepia-six.vercel.app</span>
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="mt-7 text-center">
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white text-xs sm:text-sm font-semibold">
+                ¡Gracias a todos! Turno libre de preguntas y comentarios
+              </span>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Cerrar con un mensaje memorable, dejar visibles los dos códigos QR para que puedan escanearlos con el móvil y atender últimas preguntas.',
+          say: [
+            'Para cerrar, quedaos con una sola idea: no existe la cartera perfecta en un Excel; la mejor estrategia es la que entiendes y eres capaz de mantener durante años sin perder el sueño.',
+            'Os dejamos en pantalla dos herramientas súper útiles para escanear ahora mismo: la web de Radiografía Financiera creada por Cristian y Raúl (salud.thechillfinance.es) para revisar vuestra base de la Parte 1, y esta app de gestión de patrimonio y radiografía inspirada en ella para llevar el seguimiento completo.',
+            '¡Muchísimas gracias por participar! Nos quedan unos minutos para cualquier pregunta suelta que se haya quedado en el tintero.'
+          ],
+          roles: 'Cada uno de los 3 moderadores da una última frase de cierre de 15 segundos ("mi consejo número 1 para invertir tranquilo es...") y se abre el turno final de preguntas.',
+          question: '¿Alguien se ha quedado con alguna duda pendiente o quiere compartir qué primer pequeño paso se lleva de hoy?',
+          watchOut: 'Dejar esta diapositiva fija en pantalla mientras la gente recoge o conversa al final para que puedan escanear ambos QR cómodamente.'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO GLOBAL DE LA APLICACIÓN
+    // =========================================================================
+    let currentSlideIndex = 0;
+    let notesVisible = false;
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    // Referencias al DOM
+    const slideContentEl = document.getElementById('slide-content');
+    const slideStageEl = document.getElementById('slide-stage');
+    const headerTitleEl = document.getElementById('header-slide-title');
+    const progressBarEl = document.getElementById('progress-bar');
+    const slideCounterEl = document.getElementById('slide-counter');
+    const slideDotsEl = document.getElementById('slide-dots');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const notesPanel = document.getElementById('notes-panel');
+    const notesBody = document.getElementById('notes-body');
+    const noteTiming = document.getElementById('note-timing');
+    const btnToggleNotes = document.getElementById('btn-toggle-notes');
+    const btnCloseNotes = document.getElementById('btn-close-notes');
+    const overviewModal = document.getElementById('overview-modal');
+    const overviewGrid = document.getElementById('overview-grid');
+    const scriptModal = document.getElementById('script-modal');
+    const fullScriptContent = document.getElementById('full-script-content');
+    const toastEl = document.getElementById('toast');
+
+    // =========================================================================
+    // GENERADOR DE CÓDIGOS QR EN SVG (CON FALLBACK SEGURO)
+    // =========================================================================
+    function renderQRCode(containerId, url) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      try {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+          // Genera un SVG escalable y limpio sin dependencias de imágenes externas
+          const svgTag = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+          container.innerHTML = svgTag;
+          const svg = container.querySelector('svg');
+          if (svg) {
+            svg.style.width = '100%';
+            svg.style.height = '100%';
+            svg.style.display = 'block';
+          }
+        } else {
+          throw new Error('QR library unavailable');
+        }
+      } catch (err) {
+        // Fallback limpio si el entorno no carga scripts externos
+        container.innerHTML = `
+          <div class="text-center p-2">
+            <span class="block text-[10px] font-bold uppercase text-accent">Enlace directo</span>
+            <span class="block text-[10px] text-muted mt-1 break-all">Haz clic en el link</span>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE LA DIAPOSITIVA Y PANEL DE NOTAS
+    // =========================================================================
+    function renderSlide() {
+      const slide = SLIDES[currentSlideIndex];
+
+      // Animación sutil al cambiar de diapositiva
+      slideContentEl.classList.remove('slide-enter');
+      void slideContentEl.offsetWidth; // Reflow para reiniciar animación
+      slideContentEl.innerHTML = slide.render();
+      slideContentEl.classList.add('slide-enter');
+
+      // Actualizar cabecera, contador y progreso
+      headerTitleEl.textContent = `${slide.id}. ${slide.shortTitle}`;
+      slideCounterEl.textContent = `${currentSlideIndex + 1} / ${SLIDES.length}`;
+      const pct = ((currentSlideIndex + 1) / SLIDES.length) * 100;
+      progressBarEl.style.width = `${pct}%`;
+
+      // Estado de botones de navegación
+      btnPrev.disabled = currentSlideIndex === 0;
+      btnNext.disabled = currentSlideIndex === SLIDES.length - 1;
+
+      // Actualizar puntos de progreso
+      renderDots();
+
+      // Actualizar notas del moderador para esta diapositiva
+      renderCurrentNotes(slide);
+
+      // Si estamos en la diapositiva final (QR), renderizar los dos QR
+      if (slide.id === 14) {
+        renderQRCode('qr-radiografia', RESOURCES.radiografia.url);
+        renderQRCode('qr-patrimonio', RESOURCES.patrimonio.url);
+      }
+    }
+
+    function renderDots() {
+      slideDotsEl.innerHTML = SLIDES.map((s, idx) => `
+        <button
+          type="button"
+          onclick="goToSlide(${idx})"
+          title="${s.id}. ${s.shortTitle}"
+          class="h-2 rounded-full transition-all ${
+            idx === currentSlideIndex
+              ? 'w-6 bg-accent'
+              : 'w-2 bg-stone-300 hover:bg-stone-400'
+          }"
+          aria-label="Ir a diapositiva ${s.id}"
+        ></button>
+      `).join('');
+    }
+
+    function renderCurrentNotes(slide) {
+      noteTiming.textContent = `${slide.block} · ${slide.timing}`;
+      notesBody.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-accentSoft/60 border border-accent/20">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Objetivo</span>
+          <p class="mt-1 text-xs text-ink font-medium">${slide.guide.objective}</p>
+        </div>
+
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Qué decir / Ideas clave</span>
+          <ul class="mt-2 space-y-2 text-xs sm:text-sm text-ink">
+            ${slide.guide.say.map(line => `
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"></span>
+                <span>${line}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-canvas border border-stone-200">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Dinámica (3 moderadores)</span>
+          <p class="mt-1 text-xs text-ink/90">${slide.guide.roles}</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-canvas border border-stone-200">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Pregunta para los compañeros</span>
+          <p class="mt-1 text-xs font-semibold text-ink italic">“${slide.guide.question}”</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200/70">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rose-800">Ojo / Moderación</span>
+          <p class="mt-1 text-xs text-rose-950">${slide.guide.watchOut}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN
+    // =========================================================================
+    function goToSlide(index) {
+      if (index < 0 || index >= SLIDES.length) return;
+      currentSlideIndex = index;
+      renderSlide();
+      closeModals();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < SLIDES.length - 1) {
+        currentSlideIndex++;
+        renderSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderSlide();
+      }
+    }
+
+    // =========================================================================
+    // PANEL DE NOTAS EN VIVO
+    // =========================================================================
+    function toggleNotes(forceState) {
+      notesVisible = typeof forceState === 'boolean' ? forceState : !notesVisible;
+      if (notesVisible) {
+        notesPanel.classList.remove('hidden');
+        notesPanel.classList.add('flex');
+        btnToggleNotes.classList.add('border-accent', 'text-accent', 'bg-accentSoft/40');
+      } else {
+        notesPanel.classList.add('hidden');
+        notesPanel.classList.remove('flex');
+        btnToggleNotes.classList.remove('border-accent', 'text-accent', 'bg-accentSoft/40');
+      }
+    }
+
+    // =========================================================================
+    // MODAL DE ÍNDICE VISUAL Y MODAL DE GUION COMPLETO
+    // =========================================================================
+    function openOverview() {
+      overviewGrid.innerHTML = SLIDES.map((s, idx) => `
+        <button
+          type="button"
+          onclick="goToSlide(${idx})"
+          class="text-left p-4 rounded-2xl border transition-all ${
+            idx === currentSlideIndex
+              ? 'bg-accentSoft/70 border-accent shadow-sm'
+              : 'bg-white border-stone-200 hover:border-accent/60'
+          }"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-accent">Diapo ${s.id}</span>
+            <span class="text-[11px] text-muted">${s.timing.split('(')[1]?.replace(')', '') || ''}</span>
+          </div>
+          <h3 class="mt-1.5 text-sm font-bold text-ink">${s.shortTitle}</h3>
+          <span class="mt-1 inline-block text-[11px] text-muted">${s.block}</span>
+        </button>
+      `).join('');
+      overviewModal.classList.remove('hidden');
+    }
+
+    function buildFullScriptHTML() {
+      return `
+        <div class="bg-white border border-stone-200 rounded-2xl p-6">
+          <h3 class="text-base font-bold text-ink">Estructura de Tiempos (60 minutos) y Roles de los 3 Moderadores</h3>
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-muted">
+            <div class="p-3 rounded-xl bg-canvas border border-stone-100">
+              <strong class="text-ink block">Bloques de tiempo</strong>
+              • Inicio y reglas (Diapos 1-2): 3 min<br/>
+              • Repaso Parte 1 (Diapo 3): 7 min<br/>
+              • Mapa Riesgo/Rentabilidad (Diapo 4): 5 min<br/>
+              • Zona Estabilidad y Crecimiento (Diapos 5-8): 20 min<br/>
+              • Zona Riesgo y Especulación (Diapos 9-11): 14 min<br/>
+              • Fiscalidad, Partes 3-4 y Q&A (Diapos 12-14): 11 min
+            </div>
+            <div class="p-3 rounded-xl bg-canvas border border-stone-100">
+              <strong class="text-ink block">Reparto ágil entre 3 personas</strong>
+              • <strong>Moderador 1 (Conductor):</strong> lleva el ritmo, controla el cronómetro y da paso a las intervenciones del público.<br/>
+              • <strong>Moderador 2 (Voz prudente / práctica):</strong> aterriza ejemplos cotidianos, fiscalidad y desmonta mitos.<br/>
+              • <strong>Moderador 3 (Contraste / dinamizador):</strong> lanza preguntas provocadoras y aporta matices para que sea un debate vivo.
+            </div>
+          </div>
+        </div>
+
+        ${SLIDES.map(s => `
+          <article class="bg-white border border-stone-200 rounded-2xl p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-accent">Diapositiva ${s.id} · ${s.block}</span>
+                <h3 class="text-lg font-bold text-ink">${s.shortTitle}</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-xs font-semibold text-ink">${s.timing}</span>
+            </div>
+
+            <p class="text-xs text-muted"><strong class="text-ink">Objetivo:</strong> ${s.guide.objective}</p>
+
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-muted mb-1.5">Qué decir</h4>
+              <ul class="space-y-1.5 text-sm text-ink">
+                ${s.guide.say.map(p => `<li class="flex gap-2"><span class="text-accent font-bold">•</span><span>${p}</span></li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-canvas border border-stone-200/80 text-xs">
+                <strong class="text-teal-800 uppercase tracking-wider block mb-1">Dinámica 3 moderadores</strong>
+                <span class="text-ink">${s.guide.roles}</span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-accentSoft/60 border border-accent/20 text-xs">
+                <strong class="text-accent uppercase tracking-wider block mb-1">Pregunta para abrir debate</strong>
+                <span class="text-ink font-medium italic">“${s.guide.question}”</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-rose-800 bg-rose-50/70 px-3.5 py-2 rounded-xl">
+              <strong>Nota de moderación:</strong> ${s.guide.watchOut}
+            </p>
+          </article>
+        `).join('')}
+      `;
+    }
+
+    function openFullScript() {
+      fullScriptContent.innerHTML = buildFullScriptHTML();
+      scriptModal.classList.remove('hidden');
+    }
+
+    function closeModals() {
+      overviewModal.classList.add('hidden');
+      scriptModal.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // COPIAR GUION AL PORTAPAPELES (COMPATIBLE CON IFRAME VIA execCommand)
+    // =========================================================================
+    function copyFullScriptToClipboard() {
+      const lines = [
+        'GUION DE MESA REDONDA — ECONOMÍA BÁSICA PARTE 2: INVERTIR PARA DORMIR EN PAZ (60 MIN)',
+        '==================================================================================',
+        '',
+        'REPARTO SUGERIDO (3 MODERADORES):',
+        '- Moderador 1: Conductor del ritmo y tiempos.',
+        '- Moderador 2: Enfoque práctico, fiscalidad y desmontar mitos.',
+        '- Moderador 3: Preguntas al público y contraste de opiniones.',
+        ''
+      ];
+
+      SLIDES.forEach(s => {
+        lines.push(`DIAPOSITIVA ${s.id}: ${s.shortTitle.toUpperCase()} [${s.timing}]`);
+        lines.push(`Objetivo: ${s.guide.objective}`);
+        lines.push('Qué decir:');
+        s.guide.say.forEach(p => lines.push(`  - ${p}`));
+        lines.push(`Dinámica 3 moderadores: ${s.guide.roles}`);
+        lines.push(`Pregunta para el debate: "${s.guide.question}"`);
+        lines.push(`Nota de moderación: ${s.guide.watchOut}`);
+        lines.push('');
+      });
+
+      const plainText = lines.join('\n');
+
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = plainText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(ok ? 'Guion completo copiado al portapapeles' : 'No se pudo copiar automáticamente');
+      } catch (err) {
+        showToast('Error al copiar el guion');
+      }
+    }
+
+    // =========================================================================
+    // IMPRESIÓN / EXPORTACIÓN A PDF (GUION O DIAPOSITIVAS)
+    // =========================================================================
+    function printFullScript() {
+      const container = document.getElementById('print-script-container');
+      container.innerHTML = `
+        <div class="mb-6 pb-4 border-b-2 border-accent">
+          <p class="text-xs font-bold uppercase tracking-widest text-accent">Serie Finanzas · Guía del Moderador</p>
+          <h1 class="text-2xl font-extrabold text-ink mt-1">Economía Básica · Parte 2: Invertir para dormir en paz</h1>
+          <p class="text-xs text-muted mt-1">Mesa redonda de 60 minutos · 3 moderadores + participación abierta de empleados</p>
+        </div>
+        <div class="space-y-4">${buildFullScriptHTML()}</div>
+      `;
+
+      document.body.classList.remove('print-slides-mode');
+      document.body.classList.add('print-script-mode');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-script-mode'), 500);
+    }
+
+    function printAllSlides() {
+      const container = document.getElementById('print-slides-container');
+      container.innerHTML = SLIDES.map((s, idx) => `
+        <div class="p-10 bg-white ${idx < SLIDES.length - 1 ? 'print-page-break' : ''}">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-muted mb-4">
+            Economía Básica · Parte 2 — Diapositiva ${s.id} / ${SLIDES.length}
+          </div>
+          ${s.render().replace('id="qr-radiografia"', 'id="print-qr-radiografia"').replace('id="qr-patrimonio"', 'id="print-qr-patrimonio"')}
+        </div>
+      `).join('');
+
+      renderQRCode('print-qr-radiografia', RESOURCES.radiografia.url);
+      renderQRCode('print-qr-patrimonio', RESOURCES.patrimonio.url);
+
+      document.body.classList.remove('print-script-mode');
+      document.body.classList.add('print-slides-mode');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-slides-mode'), 500);
+    }
+
+    // =========================================================================
+    // CRONÓMETRO DE 60 MINUTOS
+    // =========================================================================
+    const timerDisplay = document.getElementById('timer-display');
+    const timerDot = document.getElementById('timer-dot');
+    const btnTimerToggle = document.getElementById('btn-timer-toggle');
+    const btnTimerReset = document.getElementById('btn-timer-reset');
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      timerDisplay.textContent = `${mins}:${secs}`;
+
+      if (timerSeconds >= 3300) { // > 55 min: aviso sutil naranja/rojo
+        timerDisplay.classList.add('text-rose-700');
+      } else {
+        timerDisplay.classList.remove('text-rose-700');
+      }
+    }
+
+    btnTimerToggle.addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btnTimerToggle.textContent = 'Seguir';
+        timerDot.classList.remove('bg-accent', 'animate-pulse');
+        timerDot.classList.add('bg-stone-300');
+      } else {
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          updateTimerUI();
+        }, 1000);
+        btnTimerToggle.textContent = 'Pausar';
+        timerDot.classList.remove('bg-stone-300');
+        timerDot.classList.add('bg-accent', 'animate-pulse');
+      }
+    });
+
+    btnTimerReset.addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 0;
+      btnTimerToggle.textContent = 'Iniciar';
+      timerDot.classList.remove('bg-accent', 'animate-pulse');
+      timerDot.classList.add('bg-stone-300');
+      updateTimerUI();
+    });
+
+    // =========================================================================
+    // TOAST Y PANTALLA COMPLETA
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+      } catch (e) {
+        showToast('Pantalla completa no disponible en esta ventana');
+      }
+    }
+
+    // =========================================================================
+    // EVENTOS DE BOTONES, TECLADO Y GESTOS TÁCTILES (SWIPE)
+    // =========================================================================
+    btnPrev.addEventListener('click', prevSlide);
+    btnNext.addEventListener('click', nextSlide);
+    btnToggleNotes.addEventListener('click', () => toggleNotes());
+    btnCloseNotes.addEventListener('click', () => toggleNotes(false));
+    document.getElementById('btn-overview').addEventListener('click', openOverview);
+    document.getElementById('btn-close-overview').addEventListener('click', closeModals);
+    document.getElementById('btn-full-script').addEventListener('click', openFullScript);
+    document.getElementById('btn-close-script').addEventListener('click', closeModals);
+    document.getElementById('btn-copy-script').addEventListener('click', copyFullScriptToClipboard);
+    document.getElementById('btn-print-script').addEventListener('click', printFullScript);
+    document.getElementById('btn-print-slides').addEventListener('click', printAllSlides);
+    document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+
+    // Cerrar modales al hacer clic fuera del cuadro
+    overviewModal.addEventListener('click', (e) => {
+      if (e.target === overviewModal) closeModals();
+    });
+    scriptModal.addEventListener('click', (e) => {
+      if (e.target === scriptModal) closeModals();
+    });
+
+    // Atajos de teclado pensados para presentar con fluidez
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = !overviewModal.classList.contains('hidden') || !scriptModal.classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        closeModals();
+        return;
+      }
+      if (modalOpen) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'g') {
+        toggleNotes();
+      } else if (e.key.toLowerCase() === 'm') {
+        openOverview();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    // Soporte de gestos táctiles (swipe izquierda/derecha) para móvil y tablet
+    slideStageEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    slideStageEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      // Solo disparar si el gesto es claramente horizontal
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Inicialización al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSlide();
+    });
+  </script>
+</body>
+</html>
