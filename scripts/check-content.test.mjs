@@ -11,6 +11,7 @@ import { readOriginal } from './source.mjs'
 const source = await readOriginal()
 const { slides } = await parse(await readFile('slides.md', 'utf8'))
 const md = new MarkdownIt({ html: true })
+const mapIndex = source.slides.findIndex(slide => slide.render().includes('data-slide-target='))
 
 // Ignorar únicamente formato/espacios y glifos de viñeta, no palabras ni cifras.
 const normalize = text => text.replace(/[\s•]/gu, '')
@@ -41,8 +42,9 @@ for (const [i, original] of source.slides.entries()) {
 }
 
 test('tabla con todos los destinos navegables y accesibles por teclado', () => {
-  const { document: before } = parseHTML(source.slides[3].render())
-  const { document: after } = parseHTML(md.render(slides[3].content))
+  assert.ok(mapIndex >= 0, 'No se encuentra el mapa navegable en el HTML')
+  const { document: before } = parseHTML(source.slides[mapIndex].render())
+  const { document: after } = parseHTML(md.render(slides[mapIndex].content))
   const originalRows = [...before.querySelectorAll('[data-slide-target]')]
   const rows = [...after.querySelectorAll('tr[role="link"]')]
   assert.equal(rows.length, originalRows.length)
@@ -53,6 +55,12 @@ test('tabla con todos los destinos navegables y accesibles por teclado', () => {
     }
     assert.equal(row.getAttribute('tabindex'), '0')
   })
+})
+
+test('el atajo M vuelve a la posición actual del mapa', async () => {
+  assert.ok(mapIndex >= 0, 'No se encuentra el mapa navegable en el HTML')
+  const shortcuts = await readFile('setup/shortcuts.ts', 'utf8')
+  assert.match(shortcuts, new RegExp(`key: 'm', fn: \\(\\) => nav\\.go\\(${mapIndex + 1}\\)`))
 })
 
 test('recursos, enlaces y QR apuntan a las mismas URLs', async () => {

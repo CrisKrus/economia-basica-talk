@@ -11,16 +11,16 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Las flechas permiten avanzar y retroceder. La tabla de la diapositiva 4 enlaza con cada bloque mediante clic, Enter o espacio. `M` vuelve a ese mapa. El índice y el modo presentador son los nativos de Slidev; el guion está en las notas de cada diapositiva.
+Las flechas permiten avanzar y retroceder. La tabla de la diapositiva 3 enlaza con cada bloque mediante clic, Enter o espacio. `M` vuelve a ese mapa. El índice y el modo presentador son los nativos de Slidev; el guion está en las notas de cada diapositiva.
 
 Los tiempos previstos y el reparto de roles se conservan en el guion. No se han portado los temporizadores de debate: se pueden gestionar externamente, sin componentes personalizados.
 
 ## Qué editar
 
-- `slides.md`: las 16 diapositivas y sus notas, en comentarios HTML al final de cada una. Usa Markdown para el texto y contenedores HTML mínimos para columnas y preguntas de debate.
+- `slides.md`: las 10 diapositivas y sus notas, en comentarios HTML al final de cada una. La sesión agrupa los temas en seis debates. Usa Markdown para el texto y contenedores HTML mínimos para columnas y preguntas de debate.
 - `style.css`: estilos comunes, columnas y ajuste de las diapositivas más densas.
 - `public/qr/`: códigos QR estáticos, incluidos en la web sin servicios externos.
-- `setup/shortcuts.ts`: únicamente el atajo `M` que menciona el guion original.
+- `setup/shortcuts.ts`: únicamente el atajo `M` para volver al mapa.
 - `docs/guion.md`: copia generada de las notas, para leer o copiar desde GitHub. No editarla a mano.
 
 El HTML original permanece en la raíz y bajo seguimiento de Git. No hay huellas ni una copia congelada adicional. Las fuentes y recursos se versionan; `node_modules/`, `dist/` y los PDF locales generados no.
