@@ -4,19 +4,23 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.5.1",
-  "engines": {
-    "node": ">=24"
-  },
+  "engines": { "node": ">=24" },
   "scripts": {
     "dev": "slidev --open",
     "build": "slidev build",
     "build:pages": "slidev build --base /formacion-economia-basica/ --router-mode hash",
-    "export": "slidev export"
+    "export": "slidev export",
+    "check": "node --test scripts/check-content.test.mjs",
+    "guion": "node scripts/guion.mjs",
+    "qr": "node scripts/qr.mjs"
   },
   "devDependencies": {
     "@slidev/cli": "52.20.1",
+    "@slidev/parser": "52.20.1",
     "@slidev/theme-default": "^0.25.0",
     "@slidev/types": "52.20.1",
-    "markdown-it": "14.1.0"
+    "linkedom": "^0.18.12",
+    "markdown-it": "14.1.0",
+    "qrcode-generator": "1.4.4"
   }
 }
