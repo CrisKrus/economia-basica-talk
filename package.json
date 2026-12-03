@@ -1,0 +1,22 @@
+{
+  "name": "formacion-economia-basica",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "build:pages": "slidev build --base /formacion-economia-basica/ --router-mode hash",
+    "export": "slidev export"
+  },
+  "devDependencies": {
+    "@slidev/cli": "52.20.1",
+    "@slidev/theme-default": "^0.25.0",
+    "@slidev/types": "52.20.1",
+    "markdown-it": "14.1.0"
+  }
+}
