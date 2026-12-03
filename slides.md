@@ -26,7 +26,7 @@ Invertir con sentido común para hacer crecer tus ahorros y dormir en paz.
 
 <div class="credits">
 
-Formación realizada conjuntamente por Cristian Suárez, [Raúl Padilla Delgado](https://github.com/raulpadilladelgado) y [Mario S. Pinto Miranda](https://github.com/Marius9595).
+Formación realizada conjuntamente por [Cristian Suárez](https://github.com/CrisKrus), [Raúl Padilla Delgado](https://github.com/raulpadilladelgado) y [Mario S. Pinto Miranda](https://github.com/Marius9595).
 
 </div>
 

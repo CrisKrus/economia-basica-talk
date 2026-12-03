@@ -69,7 +69,7 @@ test('recursos, enlaces y QR apuntan a las mismas URLs', async () => {
 
 test('atribución conjunta en portada y README', async () => {
   const readme = await readFile('README.md', 'utf8')
-  for (const name of ['raulpadilladelgado', 'Marius9595']) {
+  for (const name of ['CrisKrus', 'raulpadilladelgado', 'Marius9595']) {
     for (const text of [readme, slides[0].content]) assert.ok(text.includes(`https://github.com/${name}`))
   }
 })

@@ -11,7 +11,7 @@
 - [Gestión de Patrimonio y Radiografía](https://finanzas-personales-sepia-six.vercel.app/): consulta tu foto financiera y haz seguimiento de tu patrimonio.
 - [Presentación HTML original](econom_a_b_sica_parte_2_presentaci_n_y_guion.html).
 
-Formación realizada conjuntamente por Cristian Suárez, [Raúl Padilla Delgado](https://github.com/raulpadilladelgado) y [Mario S. Pinto Miranda](https://github.com/Marius9595).
+Formación realizada conjuntamente por [Cristian Suárez](https://github.com/CrisKrus), [Raúl Padilla Delgado](https://github.com/raulpadilladelgado) y [Mario S. Pinto Miranda](https://github.com/Marius9595).
 
 Material educativo, no asesoramiento financiero, legal ni fiscal personalizado.
 
