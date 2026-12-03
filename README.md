@@ -4,7 +4,8 @@
 
 ## Material de la sesión
 
-- [Diapositivas y notas](slides.md).
+- [Ver las diapositivas online](https://lean-mind.github.io/formacion-economia-basica/).
+- [Código de las diapositivas y notas](slides.md).
 - [Guion completo](docs/guion.md).
 - [Radiografía Financiera](https://salud.thechillfinance.es/): revisa tus ratios de ahorro, deuda y colchón de emergencia.
 - [Gestión de Patrimonio y Radiografía](https://finanzas-personales-sepia-six.vercel.app/): consulta tu foto financiera y haz seguimiento de tu patrimonio.
