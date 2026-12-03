@@ -206,7 +206,7 @@
 
       <!-- Barra de progreso fina -->
       <div class="w-full h-1 bg-stone-200/70 mt-3 rounded-full overflow-hidden max-w-7xl mx-auto">
-        <div id="progress-bar" class="h-full bg-accent transition-all duration-300 rounded-full" style="width: 6.25%;"></div>
+        <div id="progress-bar" class="h-full bg-accent transition-all duration-300 rounded-full" style="width: 10%;"></div>
       </div>
     </header>
 
@@ -335,7 +335,7 @@
         <!-- Indicador de puntos / número de diapositiva -->
         <div class="flex flex-col items-center gap-1">
           <div id="slide-dots" class="hidden sm:flex items-center gap-1.5"></div>
-          <span id="slide-counter" class="text-xs font-semibold text-muted tracking-wide">1 / 16</span>
+          <span id="slide-counter" class="text-xs font-semibold text-muted tracking-wide">1 / 10</span>
         </div>
 
         <!-- Botón Siguiente -->
@@ -358,7 +358,7 @@
     <div class="bg-canvas border border-stone-200 rounded-3xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 bg-white border-b border-stone-200">
         <div>
-          <h2 class="text-lg font-bold text-ink">Mapa de la sesión (16 diapositivas)</h2>
+          <h2 class="text-lg font-bold text-ink">Mapa de la sesión (10 diapositivas)</h2>
           <p class="text-xs text-muted">Haz clic en cualquier bloque para saltar al instante durante el debate.</p>
         </div>
         <div class="flex items-center gap-2">
@@ -450,12 +450,12 @@
 
     const SLIDES = [
       // -----------------------------------------------------------------------
-      // DIAPOSITIVA 1: PORTADA
+      // DIAPOSITIVA 1: PORTADA + REGLAS RÁPIDAS (1,5 MIN)
       // -----------------------------------------------------------------------
       {
         id: 1,
-        shortTitle: 'Portada',
-        block: 'Inicio',
+        shortTitle: 'Portada y Reglas',
+        block: 'Inicio rápido',
         timing: 'Min 00:00 – 01:30 (1,5 min)',
         render: () => `
           <div class="max-w-4xl mx-auto flex flex-col items-start">
@@ -464,132 +464,80 @@
               Mesa Redonda · 60 Minutos
             </span>
 
-            <h1 class="mt-6 text-4xl sm:text-5xl md:text-6xl font-extrabold text-ink tracking-tight leading-[1.08]">
+            <h1 class="mt-5 text-4xl sm:text-5xl md:text-6xl font-extrabold text-ink tracking-tight leading-[1.08]">
               Economía Básica · Parte 2
             </h1>
-            <p class="mt-3 text-xl sm:text-2xl font-medium text-muted leading-snug max-w-2xl">
+            <p class="mt-3 text-lg sm:text-2xl font-medium text-muted leading-snug max-w-2xl">
               Invertir con sentido común para hacer crecer tus ahorros y <span class="text-ink font-semibold underline decoration-accent/60 decoration-2 underline-offset-4">dormir en paz</span>.
             </p>
 
-            <!-- Línea punteada de recorrido coherente con la Parte 1 -->
-            <div class="w-full mt-12 pt-2">
+            <!-- Línea punteada de recorrido -->
+            <div class="w-full mt-8 pt-1">
               <div class="relative flex items-center justify-between gap-2">
                 <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-1 timeline-dashed"></div>
-                ${['Repaso Parte 1', 'Mapa Riesgo', 'Estabilidad y Ladrillo', 'Riesgo y Ruido', 'Fiscalidad y QR'].map((step, i) => `
+                ${['Repaso (4m)', 'Mapa Riesgo', '6 Debates Agrupados (~49m)', 'Fiscalidad', 'Cierre y QR'].map((step, i) => `
                   <div class="relative z-10 flex flex-col items-center text-center bg-white px-2">
                     <span class="w-3.5 h-3.5 rounded-full ${i === 0 ? 'bg-accent ring-4 ring-accentSoft' : 'bg-accent'}"></span>
-                    <span class="mt-2.5 text-[11px] sm:text-xs font-semibold text-ink max-w-[95px] leading-tight">${step}</span>
+                    <span class="mt-2 text-[11px] sm:text-xs font-semibold text-ink max-w-[105px] leading-tight">${step}</span>
                   </div>
                 `).join('')}
               </div>
             </div>
 
-            <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted border-t border-stone-100 pt-5 w-full">
-              <span><strong>Formato:</strong> Debate abierto (3 moderadores + equipo)</span>
-              <span><strong>Enfoque:</strong> Rentabilidad, estabilidad y sentido común</span>
+            <!-- Reglas y aviso integrados para no perder tiempo en una segunda diapo -->
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 w-full">
+              <div class="p-3.5 rounded-2xl bg-canvas border border-stone-200/80 text-xs">
+                <strong class="text-ink block">1. Educación, no asesoría</strong>
+                <span class="text-muted">Divulgación entre compañeros; cada situación es única.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-canvas border border-stone-200/80 text-xs">
+                <strong class="text-ink block">2. Cero preguntas “tontas”</strong>
+                <span class="text-muted">Si suena a jerga bancaria, nos paráis al momento.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-canvas border border-stone-200/80 text-xs">
+                <strong class="text-ink block">3. Mesa abierta (3 + equipo)</strong>
+                <span class="text-muted">Intervenid libremente en cada bloque de debate.</span>
+              </div>
             </div>
           </div>
         `,
         guide: {
-          objective: 'Dar la bienvenida, presentar a los 3 moderadores y marcar el tono cercano y sin humo de la sesión.',
+          objective: 'Presentación relámpago (90 segundos): dar la bienvenida, recordar el disclaimer y saltar directos al contenido.',
           say: [
-            '¡Bienvenidos a la segunda entrega de Economía Básica! Hoy cambiamos el formato: no es una clase magistral, es una mesa redonda para hablar de inversiones sin tecnicismos raros.',
-            'El objetivo no es hacerse rico en dos semanas ni dar “pelotazos”, sino entender qué opciones existen para que tus ahorros trabajen por ti mientras sigues durmiendo tranquilo.',
-            'Somos tres compañeros guiando los bloques, pero la gracia es que nos interrumpáis, preguntéis y compartáis experiencias en cualquier momento.'
+            '¡Bienvenidos a Economía Básica Parte 2! Hoy es formato mesa redonda: nosotros tres lanzamos los bloques, pero la gracia es debatir entre todos.',
+            'Aviso rápido: esto es educación financiera entre compañeros, no asesoramiento personalizado, y no hay ninguna pregunta básica. ¡Vamos al lío!'
           ],
-          roles: 'Moderador 1 abre y presenta a los otros dos compañeros; Moderadores 2 y 3 saludan brevemente e invitan a levantar la mano sin miedo.',
-          question: 'Antes de arrancar, a mano alzada: ¿quién invierte ya algo de sus ahorros y quién viene desde cero absoluto?',
-          watchOut: 'Mantener la portada ágil (máximo 90 segundos) para no robar tiempo al debate central.'
+          roles: 'Moderador 1 abre y recuerda las 3 reglas; Moderadores 2 y 3 saludan en 10 segundos.',
+          question: 'A mano alzada rápida: ¿quién invierte ya algo y quién viene desde cero?',
+          watchOut: 'No pasar de 1,5 minutos aquí para proteger el tiempo de los debates.'
         }
       },
 
       // -----------------------------------------------------------------------
-      // DIAPOSITIVA 2: REGLAS DEL DEBATE Y DISCLAIMER
+      // DIAPOSITIVA 2: REPASO EXPRÉS PARTE 1 (4 MIN)
       // -----------------------------------------------------------------------
       {
         id: 2,
-        shortTitle: 'Reglas y Aviso',
-        block: 'Inicio',
-        timing: 'Min 01:30 – 03:00 (1,5 min)',
-        render: () => `
-          <div class="max-w-4xl mx-auto">
-            <span class="text-xs font-bold uppercase tracking-widest text-accent">Antes de empezar</span>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Cómo funciona esta mesa redonda
-            </h2>
-
-            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="inline-flex w-8 h-8 rounded-xl bg-accentSoft text-accent font-bold items-center justify-center text-sm">1</span>
-                <h3 class="mt-4 font-bold text-ink text-base">Educación, no asesoramiento</h3>
-                <p class="mt-1.5 text-sm text-muted leading-relaxed">
-                  Compartimos criterios y experiencias. Cada situación personal, fiscal y familiar es única.
-                </p>
-              </div>
-
-              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="inline-flex w-8 h-8 rounded-xl bg-accentSoft text-accent font-bold items-center justify-center text-sm">2</span>
-                <h3 class="mt-4 font-bold text-ink text-base">Cero preguntas “tontas”</h3>
-                <p class="mt-1.5 text-sm text-muted leading-relaxed">
-                  Si algo suena a jerga bancaria, nos paráis. Aquí venimos a entender, no a presumir.
-                </p>
-              </div>
-
-              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="inline-flex w-8 h-8 rounded-xl bg-accentSoft text-accent font-bold items-center justify-center text-sm">3</span>
-                <h3 class="mt-4 font-bold text-ink text-base">Sin recomendaciones mágicas</h3>
-                <p class="mt-1.5 text-sm text-muted leading-relaxed">
-                  Hablaremos de categorías de activos y riesgos, nunca de “compra esto mañana”.
-                </p>
-              </div>
-            </div>
-
-            <div class="mt-6 p-4 rounded-2xl bg-accentSoft/60 border border-accent/20 flex items-start gap-3">
-              <span class="text-accent font-bold text-lg leading-none mt-0.5">!</span>
-              <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">
-                <strong>Aviso legal breve:</strong> Esta sesión tiene fines estrictamente informativos y educativos. No constituye asesoramiento financiero, legal ni fiscal personalizado.
-              </p>
-            </div>
-          </div>
-        `,
-        guide: {
-          objective: 'Dejar claro el disclaimer legal y crear un ambiente psicológicamente seguro entre compañeros de trabajo.',
-          say: [
-            'Tres reglas rapidísimas para que la hora cunda: primero, el aviso obligatorio y sensato —esto es divulgación entre compañeros, no asesoramiento financiero regulado.',
-            'Segundo, no hay preguntas básicas: nadie nace sabiendo qué es un ETF o un bono, y la industria financiera además lo complica a propósito.',
-            'Tercero, hoy no os vamos a decir “meted el dinero en X”, sino daros un mapa claro para que sepáis distinguir qué encaja con vuestra tranquilidad.'
-          ],
-          roles: 'Moderador 2 lee el disclaimer en tono distendido y recuerda que nadie tiene por qué dar cifras personales si no quiere.',
-          question: '¿Hay algún concepto de la lista (ETF, bonos, ladrillo, criptos, impuestos…) que os genere especialmente curiosidad hoy?',
-          watchOut: 'Dejar claro desde ya que si alguien pregunta por una acción o producto concreto, lo usaremos solo como ejemplo didáctico.'
-        }
-      },
-
-      // -----------------------------------------------------------------------
-      // DIAPOSITIVA 3: REPASO EXPRESS PARTE 1 (5-6 MIN)
-      // -----------------------------------------------------------------------
-      {
-        id: 3,
         shortTitle: 'Repaso Parte 1',
         block: 'Punto de partida',
-        timing: 'Min 03:00 – 09:00 (6 min)',
+        timing: 'Min 01:30 – 05:30 (4 min)',
         render: () => `
           <div class="max-w-4xl mx-auto">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-widest text-accent">Resumen exprés · 5 min</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-accent">Resumen exprés · 4 min</span>
               <span class="px-3 py-1 rounded-full bg-stone-100 text-ink text-xs font-semibold">Supuesto de partida</span>
             </div>
 
             <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
               Orden antes que rentabilidad
             </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted">
-              Para la conversación de hoy <strong>partimos del supuesto</strong> de que los deberes de la Parte 1 están cubiertos:
+            <p class="mt-2 text-base text-muted">
+              Para debatir hoy <strong>partimos del supuesto</strong> de que ya tienes cubiertos los deberes de la Parte 1:
             </p>
 
-            <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               ${[
-                { title: 'Foto financiera clara', desc: 'Sabes cuánto entra, cuánto sale y tienes previstos los gastos anuales.' },
+                { title: 'Foto financiera clara', desc: 'Sabes cuánto entra, cuánto sale y tienes prorrateados los gastos anuales.' },
                 { title: 'Deudas bajo control', desc: 'Sin créditos caros ni cuotas que ahoguen tu margen mensual.' },
                 { title: 'Colchón de emergencia intacto', desc: '3 a 6 meses de gastos esenciales disponibles sin riesgo.' },
                 { title: 'Margen real de ahorro', desc: 'Dinero que NO necesitas a corto plazo y puedes poner a trabajar.' }
@@ -604,416 +552,319 @@
               `).join('')}
             </div>
 
-            <blockquote class="mt-7 p-4 sm:p-5 rounded-2xl bg-ink text-white text-sm sm:text-base font-medium flex items-center gap-3">
+            <blockquote class="mt-6 p-4 rounded-2xl bg-ink text-white text-sm sm:text-base font-medium flex items-center gap-3">
               <span class="text-accent text-2xl font-serif leading-none">“</span>
-              <span>La inversión financiera nunca arregla una economía personal desordenada. Y tu primera gran inversión siempre eres tú.</span>
+              <span>Invertir no arregla una economía desordenada. Y antes de buscar rentabilidad fuera, tu primera gran inversión siempre eres tú.</span>
             </blockquote>
           </div>
         `,
         guide: {
-          objective: 'Conectar en 5-6 minutos con Salud Financiera Real y dejar explícito el supuesto base antes de hablar de productos.',
+          objective: 'En 4 minutos dejar claro el punto de partida (Parte 1 superada) y pasar al mapa de inversiones.',
           say: [
-            'En la Parte 1 vimos los 6 indicadores de nuestra foto financiera: ingresos, gastos, colchón de emergencia, ratio de deuda, ratio de ahorro y capacidad de reacción.',
-            'También cerramos con dos ideas muy potentes: que la inversión no arregla una economía desordenada y que, antes de buscar rentabilidad en bolsa, la mayor rentabilidad suele estar en invertir en tus propias habilidades.',
-            'IMPORTANTE: hoy partimos del supuesto de que ya estás en ese punto de estabilidad —tienes tus números claros, deudas controladas, tu colchón intacto y un excedente mensual que no necesitas mañana.',
-            'Si todavía estás construyendo ese colchón, esta sesión te viene genial para aprender sin prisas, pero no te saltes la casilla de salida.'
+            'En la Parte 1 vimos los 6 indicadores de salud financiera: ingresos, gastos, colchón, ratio de deuda, ratio de ahorro y capacidad de reacción.',
+            'Hoy partimos del supuesto de que esa base está cubierta: tienes tu colchón intacto y un excedente mensual que no necesitas mañana.',
+            'Si alguien aún está construyendo su colchón, esta charla le servirá de mapa para cuando llegue el momento, pero sin saltarse la casilla de salida.'
           ],
-          roles: 'Moderador 1 repasa los 4 pilares en 3 minutos; Moderador 3 remata la frase de oro de la Parte 1 y da paso a una pregunta rápida.',
-          question: 'De quienes hicisteis la foto financiera tras la Parte 1, ¿cuál fue la mayor sorpresa al ver vuestros números reales?',
-          watchOut: 'Controlar el reloj aquí: no alargar el repaso más allá del minuto 9 para llegar con margen a los debates de ladrillo y fiscalidad.'
+          roles: 'Moderador 1 resume los 4 puntos en 2 minutos; Moderador 3 lanza una pregunta rápida de transición.',
+          question: '¿Alguien cambió algún hábito tras hacer su foto financiera en la Parte 1?',
+          watchOut: 'Mantenerlo en 4 minutos exactos; no reabrir toda la Parte 1.'
         }
       },
 
       // -----------------------------------------------------------------------
-      // DIAPOSITIVA 4: TABLA COMPARATIVA RENTABILIDAD / RIESGO (INTERACTIVA)
+      // DIAPOSITIVA 3: MAPA GLOBAL RENTABILIDAD / RIESGO (2,5 MIN)
       // -----------------------------------------------------------------------
       {
-        id: 4,
+        id: 3,
         shortTitle: 'Mapa Rentabilidad vs. Riesgo',
         block: 'Visión global',
-        timing: 'Min 09:00 – 13:00 (4 min)',
+        timing: 'Min 05:30 – 08:00 (2,5 min)',
         render: () => `
           <div class="w-full">
-            <div class="flex flex-wrap items-end justify-between gap-2 mb-4">
+            <div class="flex flex-wrap items-end justify-between gap-2 mb-3">
               <div>
                 <span class="text-xs font-bold uppercase tracking-widest text-accent">Mapa antes del debate</span>
                 <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
                   Rentabilidad esperada vs. Riesgo
                 </h2>
               </div>
-              <span class="text-xs text-muted">Haz clic en cualquier fila para ir directo a su bloque</span>
+              <span class="text-xs text-muted">Haz clic en cualquier fila para ir a su bloque de debate</span>
             </div>
 
             <div class="overflow-x-auto rounded-2xl border border-stone-200">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr class="bg-canvas text-muted border-b border-stone-200">
-                    <th class="py-2.5 px-3.5 font-semibold">Activo / Producto</th>
-                    <th class="py-2.5 px-3 font-semibold">Zona</th>
-                    <th class="py-2.5 px-3 font-semibold">Riesgo</th>
-                    <th class="py-2.5 px-3 font-semibold">Rentabilidad</th>
-                    <th class="py-2.5 px-3 font-semibold hidden md:table-cell">Horizonte</th>
-                    <th class="py-2.5 px-3 font-semibold hidden sm:table-cell">¿Te deja dormir?</th>
+                    <th class="py-2 px-3 font-semibold">Activo / Vehículo</th>
+                    <th class="py-2 px-3 font-semibold">Bloque de debate</th>
+                    <th class="py-2 px-3 font-semibold">Riesgo</th>
+                    <th class="py-2 px-3 font-semibold">Rentabilidad</th>
+                    <th class="py-2 px-3 font-semibold hidden md:table-cell">Horizonte</th>
+                    <th class="py-2 px-3 font-semibold hidden sm:table-cell">¿Te deja dormir?</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-100 bg-white">
                   ${[
-                    { name: 'Cuentas remuneradas', zone: 'Estabilidad', zCol: 'bg-teal-50 text-teal-800', risk: 'Muy bajo', ret: 'Baja (≈ inflación)', hor: 'Inmediato', sleep: 'Sí (ideal colchón)', target: 5 },
-                    { name: 'Bonos (Renta fija)', zone: 'Estabilidad', zCol: 'bg-teal-50 text-teal-800', risk: 'Bajo – Medio', ret: 'Baja – Moderada', hor: '1 – 5 años', sleep: 'Sí (si entiendes plazos)', target: 6 },
-                    { name: 'Fondos de inversión', zone: 'Crecimiento', zCol: 'bg-accentSoft text-accent', risk: 'Medio (según tipo)', ret: 'Media – Alta (L/P)', hor: '5 – 10+ años', sleep: 'Muy buena (diversificado)', target: 7 },
-                    { name: 'ETFs', zone: 'Crecimiento', zCol: 'bg-accentSoft text-accent', risk: 'Medio (según índice)', ret: 'Media – Alta (L/P)', hor: '5 – 10+ años', sleep: 'Muy buena (sencillez)', target: 7 },
-                    { name: 'Acciones individuales', zone: 'Crecimiento', zCol: 'bg-accentSoft text-accent', risk: 'Medio – Alto', ret: 'Alta (con dispersión)', hor: '5 – 10+ años', sleep: 'Media (requiere estudio)', target: 8 },
-                    { name: 'Ladrillo / Vivienda', zone: 'Real / Ilíquido', zCol: 'bg-amber-50 text-amber-800', risk: 'Medio – Alto (concentrado)', ret: 'Moderada (neta de gastos)', hor: '10+ años', sleep: 'Depende de deuda y gestión', target: 9 },
-                    { name: 'Mercados privados', zone: 'Riesgo / Ilíquido', zCol: 'bg-rose-50 text-rose-800', risk: 'Alto', ret: 'Alta (incierta)', hor: '7 – 10+ años (ilíquido)', sleep: 'Baja si necesitas liquidez', target: 10 },
-                    { name: 'Criptomonedas', zone: 'Alta volatilidad', zCol: 'bg-rose-50 text-rose-800', risk: 'Muy alto', ret: 'Muy variable', hor: 'Largo / Especulativo', sleep: 'Solo con % pequeño', target: 11 },
-                    { name: 'Futuros / Cortos / Trading', zone: 'Especulación', zCol: 'bg-rose-100 text-rose-900', risk: 'Extremo', ret: 'Asimétrica (pérdidas > capital)', hor: 'Minutos – Meses', sleep: 'No es para dormir en paz', target: 12 }
+                    { name: 'Cuentas remuneradas y Bonos', zone: '1 · Liquidez y Renta Fija', zCol: 'bg-teal-50 text-teal-800', risk: 'Muy bajo – Bajo', ret: 'Baja (≈ inflación)', hor: '0 – 5 años', sleep: 'Sí (ideal colchón/calma)', target: 4 },
+                    { name: 'Fondos, ETFs y Roboadvisors', zone: '2 · Motor Tranquilo', zCol: 'bg-accentSoft text-accent', risk: 'Medio (diversificado)', ret: 'Media – Alta (L/P)', hor: '5 – 10+ años', sleep: 'Muy buena (piloto automático)', target: 5 },
+                    { name: 'Acciones individuales', zone: '2 · Motor Tranquilo', zCol: 'bg-accentSoft text-accent', risk: 'Medio – Alto', ret: 'Alta (con dispersión)', hor: '5 – 10+ años', sleep: 'Media (requiere estudio)', target: 5 },
+                    { name: 'Ladrillo / Vivienda', zone: '3 · El Ladrillo', zCol: 'bg-amber-50 text-amber-800', risk: 'Medio – Alto (ilíquido)', ret: 'Moderada (neta gastos)', hor: '10+ años', sleep: 'Depende de deuda y gestión', target: 6 },
+                    { name: 'Oro y materias primas', zone: '4 · Otros Activos', zCol: 'bg-purple-50 text-purple-800', risk: 'Medio – Alto', ret: 'Refugio (sin flujo caja)', hor: 'Largo plazo', sleep: 'Buena como complemento', target: 7 },
+                    { name: 'Bitcoin y Criptomonedas', zone: '4 · Otros Activos', zCol: 'bg-rose-50 text-rose-800', risk: 'Muy alto', ret: 'Muy variable', hor: 'Largo / Especulativo', sleep: 'Solo con % pequeño', target: 7 },
+                    { name: 'Mercados privados (Startups/PE)', zone: '4 · Otros Activos', zCol: 'bg-rose-50 text-rose-800', risk: 'Alto (ilíquido)', ret: 'Alta (incierta)', hor: '7 – 10+ años', sleep: 'Baja si necesitas liquidez', target: 7 },
+                    { name: 'Futuros, Cortos y Trading', zone: '5 · Especulación', zCol: 'bg-rose-100 text-rose-900', risk: 'Extremo', ret: 'Asimétrica (pérdidas > capital)', hor: 'Minutos – Meses', sleep: 'No es para dormir en paz', target: 8 }
                   ].map(row => `
                     <tr
                       data-slide-target="${row.target}"
                       class="hover:bg-accentSoft/40 transition-colors cursor-pointer"
-                      title="Ir al bloque de ${row.name}"
+                      title="Ir a ${row.zone}"
                     >
-                      <td class="py-2.5 px-3.5 font-semibold text-ink">${row.name}</td>
-                      <td class="py-2.5 px-3">
+                      <td class="py-2 px-3 font-semibold text-ink">${row.name}</td>
+                      <td class="py-2 px-3">
                         <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold ${row.zCol}">${row.zone}</span>
                       </td>
-                      <td class="py-2.5 px-3 text-ink/90">${row.risk}</td>
-                      <td class="py-2.5 px-3 text-ink/90">${row.ret}</td>
-                      <td class="py-2.5 px-3 text-muted hidden md:table-cell">${row.hor}</td>
-                      <td class="py-2.5 px-3 text-muted hidden sm:table-cell">${row.sleep}</td>
+                      <td class="py-2 px-3 text-ink/90">${row.risk}</td>
+                      <td class="py-2 px-3 text-ink/90">${row.ret}</td>
+                      <td class="py-2 px-3 text-muted hidden md:table-cell">${row.hor}</td>
+                      <td class="py-2 px-3 text-muted hidden sm:table-cell">${row.sleep}</td>
                     </tr>
                   `).join('')}
                 </tbody>
               </table>
             </div>
 
-            <p class="mt-3 text-xs text-muted">
-              <strong>Regla básica:</strong> No existe alta rentabilidad garantizada sin riesgo. Si alguien te la promete, desconfía.
+            <p class="mt-2.5 text-xs text-muted">
+              <strong>Ley básica:</strong> Rentabilidad y riesgo siempre viajan juntos. Si alguien promete alta rentabilidad “sin riesgo”, desconfía.
             </p>
           </div>
         `,
         guide: {
-          objective: 'Dar una foto panorámica de menor a mayor riesgo antes de entrar al detalle de cada herramienta.',
+          objective: 'Mostrar en 2,5 minutos la escalera completa de menor a mayor riesgo antes de entrar en los 6 debates.',
           say: [
-            'Antes de bajar al barro producto por producto, mirad el mapa completo ordenado de menor a mayor riesgo.',
-            'Fijaos en el patrón: arriba tenemos herramientas de estabilidad y liquidez; en el centro, los motores de crecimiento tranquilo y el clásico ladrillo; abajo, zonas ilíquidas, muy volátiles o directamente especulativas.',
-            'Grabaos una ley física del dinero: rentabilidad y riesgo siempre viajan juntos. Cuando alguien promete rentabilidades altísimas “sin riesgo”, lo que suele ocultar es un riesgo que todavía no ves (o una estafa).'
+            'Aquí tenéis el mapa completo ordenado de menor a mayor riesgo, agrupado en los bloques que vamos a debatir hoy.',
+            'Arriba: liquidez y renta fija. En el centro: el motor tranquilo (fondos, ETFs, roboadvisors y acciones) y el ladrillo. Abajo: activos alternativos como oro, Bitcoin o mercados privados, y la zona puramente especulativa.',
+            'Recordad: si alguien os ofrece mucha rentabilidad sin riesgo, o no veis el riesgo oculto o es un engaño.'
           ],
-          roles: 'Moderador 2 presenta la tabla de arriba abajo señalando las tres zonas (verde estabilidad, naranja crecimiento/ladrillo, rojo riesgo/especulación). Moderador 1 recuerda que vamos a ir recorriéndola escalón por escalón.',
-          question: 'Viendo esta escalera entera, ¿en qué peldaño os sentís hoy cómodos y cuál os impone más respeto?',
-          watchOut: 'Si el público se interesa mucho por una fila concreta, podéis hacer clic directamente en ella y luego volver al mapa (tecla M).'
+          roles: 'Moderador 2 presenta la tabla de arriba abajo en 2 minutos y da paso al Debate 1.',
+          question: 'Viendo toda la escalera, ¿qué bloque tenéis más ganas de destripar hoy?',
+          watchOut: 'No quedarse aquí debatiendo cada fila; saltar rápido al Bloque 1 donde ya corre el reloj de debate.'
         }
       },
 
       // -----------------------------------------------------------------------
-      // DIAPOSITIVA 5: CUENTAS REMUNERADAS
+      // DIAPOSITIVA 4 (DEBATE 1 · 6 MIN): CUENTAS REMUNERADAS Y BONOS
+      // -----------------------------------------------------------------------
+      {
+        id: 4,
+        shortTitle: 'Debate 1 · Cuentas y Bonos',
+        block: 'Debate 1 · Estabilidad',
+        timing: 'Min 08:00 – 14:00 (6 min)',
+        debateSeconds: 360,
+        debateLabel: 'Debate 1 · Liquidez y Renta Fija',
+        render: () => `
+          <div class="max-w-5xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold uppercase tracking-wider">Debate 1 · Zona Estabilidad (Riesgo bajo)</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Colchón y corto plazo</span>
+            </div>
+
+            <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              Cuentas remuneradas y Bonos
+            </h2>
+            <p class="mt-1.5 text-sm sm:text-base text-muted max-w-3xl">
+              El primer paso sensato: sacar el dinero parado del 0% sin asumir sustos bursátiles.
+            </p>
+
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Cuentas remuneradas / Monetarios</span>
+                <h3 class="mt-1.5 font-bold text-ink text-base">El “parking” de tu colchón</h3>
+                <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-ink/90">
+                  <li>• Liquidez diaria para emergencias o gastos cercanos.</li>
+                  <li>• Cubiertas por el FGD (hasta 100.000 €/titular y banco en UE).</li>
+                  <li>• <strong>Letra pequeña:</strong> tipos temporales, topes y retención si el IBAN es extranjero.</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
+                <span class="text-xs font-bold uppercase tracking-wider text-accent">Bonos y Letras del Tesoro (Renta Fija)</span>
+                <h3 class="mt-1.5 font-bold text-ink text-base">Tú eres el banco que presta</h3>
+                <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-ink/90">
+                  <li>• Prestas dinero a un Estado o empresa a cambio de un interés.</li>
+                  <li>• <strong>Mito “nunca baja”:</strong> si vendes antes del vencimiento y suben los tipos, el precio cae.</li>
+                  <li>• Actúan como amortiguador en carteras diversificadas.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-5 p-4 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Pregunta para la mesa (6 min)</span>
+              <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
+                ¿Cuánto dinero dejamos en la cuenta corriente al 0% por pura pereza, y por qué tanta gente se asustó cuando bajó la “renta fija”?
+              </p>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Debatir en 6 minutos cómo rentabilizar el colchón sin riesgo y desmontar el mito de que la renta fija nunca oscila.',
+          say: [
+            'Agrupamos aquí las dos herramientas más tranquilas: cuentas remuneradas (y fondos monetarios) por un lado, y bonos/Letras del Tesoro por otro.',
+            'La cuenta remunerada no te hace rico, pero evita que tu colchón pierda tanto poder de compra al 0% en el banco de siempre.',
+            'En los bonos, tú prestas dinero. Ojo al nombre “renta fija”: es fija si esperas al vencimiento; si suben los tipos de interés y vendes antes, tu bono viejo vale menos.'
+          ],
+          roles: 'Moderador 1 explica cuentas remuneradas y FGD. Moderador 2 aclara el efecto balancín de los bonos y Letras del Tesoro. Moderador 3 pregunta al público qué usan para su colchón.',
+          question: '¿Quién tiene ya su colchón en cuenta remunerada o Letras, y qué os frenó (o animó) a dar el paso?',
+          watchOut: '6 minutos es el tiempo justo para este bloque sencillo; no alargarlo comparando promociones concretas de bancos.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 5 (DEBATE 2 · 11 MIN): FONDOS, ETFs, ROBOADVISORS Y ACCIONES
       // -----------------------------------------------------------------------
       {
         id: 5,
-        shortTitle: 'Cuentas remuneradas',
-        block: 'Zona Estabilidad',
-        timing: 'Min 13:00 – 16:00 (3 min)',
-        debateSeconds: 180,
+        shortTitle: 'Debate 2 · Fondos, ETF, Roboadvisor y Acciones',
+        block: 'Debate 2 · Motor Tranquilo',
+        timing: 'Min 14:00 – 25:00 (11 min)',
+        debateSeconds: 660,
+        debateLabel: 'Debate 2 · Fondos, ETFs, Roboadvisors y Acciones',
         render: () => `
-          <div class="max-w-4xl mx-auto">
+          <div class="max-w-5xl mx-auto">
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold uppercase tracking-wider">Zona Estabilidad · Riesgo muy bajo</span>
-              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Liquidez diaria</span>
+              <span class="px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold uppercase tracking-wider">Debate 2 · El corazón de la inversión a largo plazo</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Manual vs. Automatizado vs. Selección</span>
             </div>
 
-            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Cuentas remuneradas
+            <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              Fondos, ETFs, Roboadvisors y Acciones
             </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted max-w-2xl">
-              El “parking” inteligente para tu colchón de emergencia y el dinero que vas a usar pronto.
+            <p class="mt-1 text-sm sm:text-base text-muted">
+              Cuatro formas de invertir en empresas: desde el piloto automático total hasta elegir compañía por compañía.
             </p>
 
-            <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/80">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-teal-800">Para qué SÍ sirven</h3>
-                <ul class="mt-3 space-y-2 text-sm text-ink/90">
-                  <li>• Proteger parcialmente tu liquidez frente a la inflación.</li>
-                  <li>• Guardar el colchón de emergencia y gastos anuales previstos.</li>
-                  <li>• Tranquilidad: Fondo de Garantía de Depósitos (hasta 100.000 €/titular y banco en la UE).</li>
-                </ul>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- 1. Fondos -->
+              <div class="p-4 rounded-2xl bg-canvas border border-stone-200/80">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-ink text-base">1. Fondos de inversión</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800">Traspasables ES</span>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                  <strong>Indexados</strong> (replican un índice con comisiones mínimas) vs. <strong>gestión activa</strong> (más caros). En España puedes traspasar entre fondos sin tributar hasta reembolsar.
+                </p>
               </div>
 
-              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/80">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-accent">Ojo con la letra pequeña</h3>
-                <ul class="mt-3 space-y-2 text-sm text-ink/90">
-                  <li>• Tipos promocionales temporales o topes máximos remunerados.</li>
-                  <li>• Vinculaciones (nómina, tarjetas) y cambios según tipos del BCE.</li>
-                  <li>• <strong>No te hacen rico:</strong> sirven para no perder tanto poder adquisitivo en parado.</li>
-                </ul>
+              <!-- 2. ETFs -->
+              <div class="p-4 rounded-2xl bg-canvas border border-stone-200/80">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-ink text-base">2. ETFs (Fondos cotizados)</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-200/80 text-ink">Cotizan al segundo</span>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                  Cestas diversificadas que se compran en bolsa como una acción. Muy baratos y globales, pero en España <strong>no tienen traspaso exento</strong>.
+                </p>
+              </div>
+
+              <!-- 3. Roboadvisors -->
+              <div class="p-4 rounded-2xl bg-accentSoft/50 border border-accent/25">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-ink text-base">3. Roboadvisors</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent text-white">Piloto automático</span>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                  Gestores automatizados (Indexa, MyInvestor, Finizens…) que crean tu cartera de fondos indexados según tu perfil de riesgo y la <strong>reequilibran solos</strong> a cambio de una comisión baja.
+                </p>
+              </div>
+
+              <!-- 4. Acciones -->
+              <div class="p-4 rounded-2xl bg-canvas border border-stone-200/80">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-ink text-base">4. Acciones individuales</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">Más concentración</span>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                  Ser copropietario de una empresa concreta. Sin comisión de gestión anual, pero exige tiempo, análisis y asumir que una empresa puede caer mucho más que un índice.
+                </p>
               </div>
             </div>
 
-            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
-              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
-              <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
-                ¿Cuánto dinero “parado” en tu banco tradicional al 0% te cuesta cada año por pura pereza de moverlo?
+            <div class="mt-4 p-3.5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Debate abierto (11 min)</span>
+              <p class="mt-0.5 text-xs sm:text-sm font-semibold text-ink">
+                ¿Qué preferís: delegar en un Roboadvisor por comodidad, montaros vuestros propios fondos/ETFs, o elegir acciones de empresas que conocéis?
               </p>
             </div>
           </div>
         `,
         guide: {
-          objective: 'Explicar que el primer paso más sencillo y seguro es sacar el colchón de una cuenta al 0% sin asumir riesgo bursátil.',
+          objective: 'Debate central de 11 minutos: comparar el enfoque indexado manual, la comodidad del Roboadvisor y el riesgo de elegir acciones sueltas.',
           say: [
-            'Empezamos por el escalón más tranquilo: las cuentas remuneradas (y parientes cercanos como depósitos o fondos monetarios).',
-            'Su función no es multiplicar tu dinero, sino evitar que tu colchón de emergencia o el ahorro para un coche/entrada se quede pudriéndose al 0% en el banco de toda la vida.',
-            'Siempre conviene revisar tres cosas: que esté cubierta por un Fondo de Garantía de Depósitos europeo (100.000 € por titular y entidad), si el interés baja a los 6 meses y si tiene retención automática en España o hay que incluirla en la Renta (bancos extranjeros).'
+            'Aquí está el corazón de “dormir en paz”. En lugar de buscar la aguja en el pajar, los fondos indexados y ETFs te permiten comprar el pajar entero.',
+            '¿Y qué es un Roboadvisor? Es un gestor automatizado: respondes un test de riesgo, te asigna una cartera diversificada de fondos indexados (renta variable + renta fija) y él solo ajusta los pesos cuando el mercado sube o baja. Pagas un poquito más que haciéndolo tú a mano, pero te quitas toda gestión y tentaciones.',
+            'En el otro extremo están las acciones individuales: tienes el control total y cero comisiones de gestión, pero si concentras mucho en pocas empresas (o en tu propia empresa/sector), el riesgo sube.'
           ],
-          roles: 'Moderador 1 explica el concepto y el FGD. Moderador 2 recuerda la diferencia entre tener el IBAN español (retiene automático) vs extranjero (hay que declararlo manualmente).',
-          question: '¿Alguien usa cuenta remunerada para su colchón? ¿Os mereció la pena el pequeño trámite de abrirla?',
-          watchOut: 'Evitar convertir el debate en una comparativa eterna de qué banco concreto da un 0,1% más esta semana; centrarse en el concepto.'
+          roles: 'Moderador 1 presenta Fondos vs ETFs y la aportación periódica automática (DCA). Moderador 2 explica qué aporta un Roboadvisor frente a hacerlo manual. Moderador 3 abre el debate sobre acciones individuales y planes de acciones de empresa.',
+          question: 'Si mañana la bolsa cae un 20% durante un año entero, ¿en cuál de estas 4 opciones dormiríais más tranquilos y en cuál caeríais en la tentación de tocar cosas?',
+          watchOut: 'Este es el bloque más largo (11 min): asegurarse de dar voz tanto a los 3 moderadores como a varios asistentes.'
         }
       },
 
       // -----------------------------------------------------------------------
-      // DIAPOSITIVA 6: BONOS (RENTA FIJA)
+      // DIAPOSITIVA 6 (DEBATE 3 · 9 MIN): EL LADRILLO — TU CASA COMO INVERSIÓN
       // -----------------------------------------------------------------------
       {
         id: 6,
-        shortTitle: 'Bonos (Renta Fija)',
-        block: 'Zona Estabilidad',
-        timing: 'Min 16:00 – 19:00 (3 min)',
-        debateSeconds: 180,
-        render: () => `
-          <div class="max-w-4xl mx-auto">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-bold uppercase tracking-wider">Zona Estabilidad · Riesgo bajo–medio</span>
-              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Prestar dinero a cambio de interés</span>
-            </div>
-
-            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Bonos y Renta Fija
-            </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted max-w-2xl">
-              Cuando compras un bono (Letras del Tesoro, bonos del Estado o corporativos), <strong>tú eres el banco</strong> que presta dinero.
-            </p>
-
-            <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="text-xs font-bold uppercase text-teal-800">Riesgo de emisor</span>
-                <p class="mt-2 text-sm text-ink/90">No es lo mismo prestarle a Alemania o España que a una empresa muy endeudada.</p>
-              </div>
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="text-xs font-bold uppercase text-accent">Mito: “nunca baja”</span>
-                <p class="mt-2 text-sm text-ink/90">Si vendes antes del vencimiento y los tipos suben, el precio del bono puede bajar.</p>
-              </div>
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="text-xs font-bold uppercase text-ink">Su papel en cartera</span>
-                <p class="mt-2 text-sm text-ink/90">Amortiguador: aporta calma y reduce los sustos cuando la bolsa cae fuerte.</p>
-              </div>
-            </div>
-
-            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
-              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
-              <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
-                ¿Por qué mucha gente se sorprendió al perder dinero en fondos de “renta fija” cuando subieron los tipos de interés?
-              </p>
-            </div>
-          </div>
-        `,
-        guide: {
-          objective: 'Desmontar el mito de que la renta fija es siempre fija y explicar su función de cinturón de seguridad.',
-          say: [
-            'Un bono es simplemente un préstamo: le prestas dinero a un Estado (como las famosas Letras del Tesoro) o a una empresa durante un plazo, y te devuelven el capital más un interés.',
-            'El gran malentendido viene del nombre: “renta fija” significa que conoces las condiciones pactadas si esperas al vencimiento, NO que su valor nunca oscile día a día.',
-            'Si suben los tipos de interés, los bonos antiguos que pagaban menos pierden atractivo y bajan de precio si los vendes antes de tiempo. Aun así, en una cartera tranquila, la renta fija de calidad actúa como amortiguador.'
-          ],
-          roles: 'Moderador 2 explica el ejemplo sencillo de la Letra del Tesoro a 12 meses. Moderador 3 lanza el apunte del balancín (si suben los tipos, baja el precio del bono antiguo).',
-          question: '¿Alguno llegó a hacer cola o entrar en la web del Banco de España para comprar Letras del Tesoro?',
-          watchOut: 'No liarse con fórmulas de duración ni TIR; con el ejemplo del balancín (bono viejo al 1% vs bono nuevo al 3%) todo el mundo lo entiende al instante.'
-        }
-      },
-
-      // -----------------------------------------------------------------------
-      // DIAPOSITIVA 7: FONDOS DE INVERSIÓN Y ETFs
-      // -----------------------------------------------------------------------
-      {
-        id: 7,
-        shortTitle: 'Fondos de inversión y ETFs',
-        block: 'Zona Crecimiento',
-        timing: 'Min 19:00 – 26:00 (7 min)',
-        debateSeconds: 420,
+        shortTitle: 'Debate 3 · El Ladrillo',
+        block: 'Debate 3 · Inversión Real',
+        timing: 'Min 25:00 – 34:00 (9 min)',
+        debateSeconds: 540,
+        debateLabel: 'Debate 3 · El Ladrillo: ¿tu casa es inversión?',
         render: () => `
           <div class="max-w-5xl mx-auto">
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold uppercase tracking-wider">Zona Crecimiento · El corazón tranquilo</span>
-              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Diversificación automática</span>
-            </div>
-
-            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Fondos de inversión y ETFs
-            </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted max-w-3xl">
-              En lugar de buscar la aguja en el pajar, <strong>compras el pajar entero</strong>: cientos o miles de empresas en un solo clic.
-            </p>
-
-            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/80">
-                <div class="flex items-center justify-between">
-                  <h3 class="font-bold text-ink text-lg">Fondos de inversión</h3>
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800">Ventaja fiscal ES</span>
-                </div>
-                <ul class="mt-3 space-y-2 text-sm text-ink/90">
-                  <li>• <strong>Indexados (gestión pasiva):</strong> replican un índice con comisiones mínimas.</li>
-                  <li>• <strong>Gestión activa:</strong> un gestor intenta batir al mercado (comisiones más altas).</li>
-                  <li>• En España son <strong>traspasables sin pasar por Hacienda</strong> hasta que reembolsas.</li>
-                </ul>
-              </div>
-
-              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/80">
-                <div class="flex items-center justify-between">
-                  <h3 class="font-bold text-ink text-lg">ETFs (Fondos cotizados)</h3>
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stone-200/80 text-ink">Cotizan al segundo</span>
-                </div>
-                <ul class="mt-3 space-y-2 text-sm text-ink/90">
-                  <li>• Son cestas diversificadas que se compran y venden en bolsa como una acción.</li>
-                  <li>• Muy baratos, transparentes y con enorme variedad global.</li>
-                  <li>• En España tributan igual que las acciones: <strong>sin traspaso exento</strong> al cambiar de ETF.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="mt-5 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
-              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
-              <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
-                Aportar una cantidad fija cada mes en piloto automático (DCA) a un fondo global: ¿aburrido… o precisamente por eso funciona?
-              </p>
-            </div>
-          </div>
-        `,
-        guide: {
-          objective: 'Dedicarle más tiempo a este bloque (7 min): es el pilar de la inversión tranquila a largo plazo para la mayoría de perfiles.',
-          say: [
-            'Llegamos al plato fuerte de “dormir en paz”: fondos de inversión y ETFs. Ambos son cestas que agrupan decenas, cientos o miles de empresas (o bonos) para no jugártelo todo a una carta.',
-            'Dentro de los fondos hay dos filosofías: gestión activa (pagas más a un equipo para que intente elegir ganadores) y gestión pasiva o indexada (replicar un índice global o el S&P 500 por comisiones bajísimas). Estadísticamente, a 10-15 años, a la gran mayoría de gestores activos les cuesta batir al índice tras comisiones.',
-            '¿Por qué en España tanta gente empieza por fondos indexados frente a ETFs? Por una ventaja fiscal brutal que veremos luego: puedes traspasar de un fondo a otro sin tributar por las ganancias hasta que saques el dinero de verdad.',
-            'Y la magia práctica: automatizar una aportación mensual (DCA) el día después de cobrar la nómina para quitarte las emociones y el “¿es buen momento ahora?” de la cabeza.'
-          ],
-          roles: 'Moderador 1 explica la diferencia cesta/índice y el DCA automático. Moderador 2 compara Fondo vs ETF y alerta de las comisiones de los fondos tradicionales de banco. Moderador 3 abre turno de preguntas porque aquí suelen salir muchas dudas.',
-          question: 'Si mañana vuestro fondo global cae un 20% en un año malo, ¿qué creéis que haríais: vender por miedo, no mirar la app o seguir aportando igual?',
-          watchOut: 'Aclarar que “invertir tranquilo” NO significa que no haya caídas temporales: el mercado sube a largo plazo, pero en el camino hay baches del 20-30%. Por eso el horizonte debe ser largo.'
-        }
-      },
-
-      // -----------------------------------------------------------------------
-      // DIAPOSITIVA 8: ACCIONES INDIVIDUALES
-      // -----------------------------------------------------------------------
-      {
-        id: 8,
-        shortTitle: 'Acciones',
-        block: 'Zona Crecimiento',
-        timing: 'Min 26:00 – 29:00 (3 min)',
-        debateSeconds: 180,
-        render: () => `
-          <div class="max-w-4xl mx-auto">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold uppercase tracking-wider">Zona Crecimiento · Riesgo medio–alto</span>
-              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Ser copropietario de un negocio</span>
-            </div>
-
-            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Acciones individuales
-            </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted max-w-2xl">
-              Comprar un trocito real de una empresa concreta. Más control y potencial, pero también más concentración y tiempo.
-            </p>
-
-            <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <h3 class="font-bold text-ink text-sm">Lo bueno</h3>
-                <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">Sin comisiones anuales de gestión, aprendes de negocios y puedes elegir empresas que conoces bien.</p>
-              </div>
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <h3 class="font-bold text-ink text-sm">El riesgo real</h3>
-                <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">Un índice rara vez quiebra; una empresa concreta (incluso gigante) sí puede desplomarse o no recuperarse.</p>
-              </div>
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <h3 class="font-bold text-ink text-sm">Enfoque prudente</h3>
-                <p class="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed">Usarlas como complemento pequeño si te gusta analizar empresas, no como apuesta a ciegas.</p>
-              </div>
-            </div>
-
-            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
-              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
-              <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
-                Que te guste un producto (un móvil, una marca de ropa o tu propia empresa), ¿la convierte automáticamente en una buena acción para comprar?
-              </p>
-            </div>
-          </div>
-        `,
-        guide: {
-          objective: 'Diferenciar entre invertir en el mercado completo (fondos/ETFs) y elegir empresas concretas (stock picking).',
-          say: [
-            'Cuando compras una acción no compras un numerito que parpadea en pantalla: compras una pequeña parte de un negocio real con clientes, deudas y competencia.',
-            'El atractivo es evidente: si aciertas con una gran empresa, la rentabilidad puede ser enorme. El problema es que exige tiempo, análisis y estómago —y compites contra analistas que se dedican a esto 60 horas a la semana.',
-            'Además, confundir “buena empresa” con “buena inversión a cualquier precio” es un clásico. Si te pica el gusanillo, un enfoque sano es tener el núcleo tranquilo en fondos y dejar un porcentaje pequeño para acciones sueltas.'
-          ],
-          roles: 'Moderador 3 lanza el debate con algún ejemplo conocido de empresa gigante que cayó fuerte. Moderador 1 conecta con el sesgo de invertir demasiado en tu propia empresa/sector.',
-          question: '¿Alguien ha comprado alguna vez una acción simplemente porque le encantaba la marca o porque salió en las noticias? ¿Cómo salió?',
-          watchOut: 'Muy buena pregunta para empleados: si tienen planes de acciones de empresa (ESPP / stock options), recordar la importancia de no concentrar todo su patrimonio en la misma empresa que les paga la nómina.'
-        }
-      },
-
-      // -----------------------------------------------------------------------
-      // DIAPOSITIVA 9: EL LADRILLO — TU CASA COMO INVERSIÓN
-      // -----------------------------------------------------------------------
-      {
-        id: 9,
-        shortTitle: 'El ladrillo y tu casa',
-        block: 'Inversión real',
-        timing: 'Min 29:00 – 34:00 (5 min)',
-        debateSeconds: 300,
-        render: () => `
-          <div class="max-w-5xl mx-auto">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider">Clásico en España · Activo ilíquido</span>
+              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider">Debate 3 · Clásico en España · Activo ilíquido</span>
               <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Emoción vs. Números</span>
             </div>
 
-            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+            <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
               El ladrillo: ¿tu casa es una inversión?
             </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted max-w-3xl">
+            <p class="mt-1.5 text-sm sm:text-base text-muted max-w-3xl">
               En España nos educan con el “alquilar es tirar el dinero”, pero una vivienda no siempre es el mejor negocio financiero.
             </p>
 
-            <!-- Comparativa clara: cuándo NO tiene sentido vs. cuándo SÍ -->
-            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div class="p-6 rounded-2xl bg-rose-50/50 border border-rose-200/80">
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-rose-50/50 border border-rose-200/80">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-bold uppercase tracking-wider text-rose-800">Cuándo NO suele tener sentido</span>
                   <span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-900 text-[11px] font-bold">Ejemplo común</span>
                 </div>
-                <h3 class="mt-2.5 text-base font-bold text-ink">Comprar “por inercia” o a corto plazo</h3>
-                <p class="mt-2 text-sm text-ink/85 leading-relaxed">
+                <h3 class="mt-2 text-base font-bold text-ink">Comprar “por inercia” o a corto plazo</h3>
+                <p class="mt-1.5 text-xs sm:text-sm text-ink/85 leading-relaxed">
                   Compras un piso de 250.000 € por presión social, pagas ~25.000 € a fondo perdido en impuestos y gastos (ITP/IVA, notaría) y te mudas en 4 años por trabajo o familia.
                 </p>
-                <p class="mt-2.5 text-xs text-muted leading-relaxed">
-                  <strong>También al alquilarlo:</strong> tras IBI, comunidad, seguros, derramas, meses vacíos e impuestos, una renta que parecía del 6% suele quedarse en ~3% neto… con todo tu dinero atado a un solo inmueble.
+                <p class="mt-2 text-xs text-muted leading-relaxed">
+                  <strong>Al alquilarlo:</strong> tras IBI, comunidad, seguros, derramas, meses vacíos e IRPF, un 6% bruto suele quedarse en ~3% neto… con todo tu capital atado a un solo activo.
                 </p>
               </div>
 
-              <div class="p-6 rounded-2xl bg-teal-50/50 border border-teal-200/80">
+              <div class="p-5 rounded-2xl bg-teal-50/50 border border-teal-200/80">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Cuándo SÍ tiene sentido</span>
                   <span class="px-2 py-0.5 rounded-lg bg-teal-100 text-teal-900 text-[11px] font-bold">Ejemplo común</span>
                 </div>
-                <h3 class="mt-2.5 text-base font-bold text-ink">Estabilidad larga o apalancamiento prudente</h3>
-                <p class="mt-2 text-sm text-ink/85 leading-relaxed">
-                  Sabes que vas a vivir +10 años en la misma ciudad y fijas una hipoteca asumible: congelas tu mayor gasto mensual frente a futuras subidas de alquiler y ganas estabilidad vital.
+                <h3 class="mt-2 text-base font-bold text-ink">Estabilidad larga o apalancamiento prudente</h3>
+                <p class="mt-1.5 text-xs sm:text-sm text-ink/85 leading-relaxed">
+                  Sabes que vas a vivir +10 años en la misma ciudad y fijas una hipoteca asumible: congelas tu mayor gasto mensual frente a subidas de alquiler y ganas estabilidad vital.
                 </p>
-                <p class="mt-2.5 text-xs text-muted leading-relaxed">
-                  <strong>Como inversión pura:</strong> solo si los números salen bien siendo conservador (descontando todos los gastos) y aprovechando financiación barata sin ahogar tu liquidez.
+                <p class="mt-2 text-xs text-muted leading-relaxed">
+                  <strong>Como inversión pura:</strong> solo si los números salen siendo conservador (descontando todos los gastos) y usando financiación barata sin ahogar tu liquidez.
                 </p>
               </div>
             </div>
 
-            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
-              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
+            <div class="mt-5 p-4 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Debate abierto (9 min)</span>
               <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
                 Tu vivienda habitual, ¿es una inversión financiera… o un bien de consumo que te da tranquilidad vital?
               </p>
@@ -1021,507 +872,349 @@
           </div>
         `,
         guide: {
-          objective: 'Cuestionar con sentido común el dogma español del ladrillo usando dos ejemplos muy reconocibles para cualquier empleado.',
+          objective: 'Debate de 9 minutos sobre la cultura del ladrillo en España usando dos ejemplos muy cotidianos.',
           say: [
-            'En España hay un mantra casi sagrado: "alquilar es tirar el dinero, hay que comprar cuanto antes". Pero si miramos los números con calma, el ladrillo tiene luces y sombras.',
-            'Tu vivienda habitual no te genera rentas mientras vives en ella y te genera gastos constantes (IBI, comunidad, reformas, intereses). Eso no significa que comprar sea malo, sino que primero es una decisión de estilo de vida y luego financiera.',
-            'Ejemplo de cuándo NO tiene sentido: compras con los ahorros justos pagando un 10% en impuestos y gastos de compra, y a los 3-4 años cambias de empresa, de ciudad o de situación familiar. O compras para alquilar mirando solo la cuota de alquiler sin restar derramas, impuestos y tu tiempo gestionando inquilinos.',
-            'Ejemplo de cuándo SÍ tiene sentido: sabes que echas raíces más de 10 años, consigues una hipoteca fija cómoda y así blindas tu coste de vivienda a futuro; o compras para alquilar haciendo números muy conservadores y usando la hipoteca como palanca sin descapitalizarte.'
+            'En España tenemos grabado a fuego que alquilar es tirar el dinero. Pero si ponemos los números encima de la mesa, el ladrillo tiene cara A y cara B.',
+            'Tu vivienda habitual no te paga rentas mientras vives en ella y tiene gastos fijos (IBI, comunidad, reformas, intereses). Primero es una decisión de estilo de vida y luego financiera.',
+            'Ahí tenéis dos casos reales: comprar con gastos del 10% para mudarte en 4 años suele destruir ahorro; en cambio, comprar a +10 años con hipoteca fija asumible te blinda frente a subidas del alquiler.'
           ],
-          roles: 'Moderador 1 plantea el choque cultural ("alquilar es tirar el dinero" vs coste de oportunidad de la entrada). Moderador 2 repasa los gastos ocultos reales de comprar y mantener un piso. Moderador 3 defiende cuándo sí compensa (estabilidad a +10 años y apalancamiento prudente).',
-          question: 'Si mañana tuvierais 60.000 € ahorrados, ¿dormiríais más tranquilos usándolos como entrada de un piso o teniéndolos invertidos y líquidos mientras alquiláis?',
-          watchOut: 'Este tema suele tocar fibras muy personales (quien acaba de comprar o quien alquila). Enfatizar que NO hay una única respuesta correcta: depende del horizonte, la ciudad y lo que te dé paz mental.'
+          roles: 'Moderador 1 plantea el coste de oportunidad de la entrada. Moderador 2 desglosa los gastos ocultos del alquiler/compra. Moderador 3 defiende cuándo sí compensa comprar y modera las posturas de la sala.',
+          question: 'Con 60.000 € ahorrados hoy, ¿dormiríais más tranquilos usándolos de entrada en un piso o teniéndolos invertidos y líquidos mientras alquiláis?',
+          watchOut: 'Tema estrella en cualquier empresa: controlar el reloj de 9 minutos porque todos querrán opinar.'
         }
       },
 
       // -----------------------------------------------------------------------
-      // DIAPOSITIVA 10: MERCADOS PRIVADOS
+      // DIAPOSITIVA 7 (DEBATE 4 · 9 MIN): ORO, BITCOIN/CRIPTOS Y MERCADOS PRIVADOS
       // -----------------------------------------------------------------------
       {
-        id: 10,
-        shortTitle: 'Mercados privados',
-        block: 'Zona Riesgo y Ruido',
-        timing: 'Min 34:00 – 37:00 (3 min)',
-        debateSeconds: 180,
+        id: 7,
+        shortTitle: 'Debate 4 · Oro, Bitcoin y Privados',
+        block: 'Debate 4 · Otros Activos',
+        timing: 'Min 34:00 – 43:00 (9 min)',
+        debateSeconds: 540,
+        debateLabel: 'Debate 4 · Oro, Bitcoin/Criptos y Mercados Privados',
         render: () => `
-          <div class="max-w-4xl mx-auto">
+          <div class="max-w-5xl mx-auto">
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold uppercase tracking-wider">Zona Riesgo · Alta iliquidez</span>
-              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Fuera de bolsa</span>
+              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold uppercase tracking-wider">Debate 4 · Activos alternativos y alta volatilidad</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Refugio, descentralización e iliquidez</span>
             </div>
 
-            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Mercados privados
+            <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              Oro, Bitcoin/Criptos y Mercados Privados
             </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted max-w-2xl">
-              Invertir en startups, capital riesgo (<em>venture capital</em>), <em>private equity</em> o préstamos/proyectos inmobiliarios fuera de los mercados cotizados.
+            <p class="mt-1.5 text-sm sm:text-base text-muted max-w-3xl">
+              Más allá de bolsa y bonos: activos que no generan flujo de caja o que exigen bloquear tu dinero durante años.
             </p>
 
-            <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-6 rounded-2xl bg-canvas border border-stone-200/80">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-ink">Por qué suena atractivo</h3>
-                <ul class="mt-3 space-y-2 text-sm text-ink/90">
-                  <li>• Acceso a empresas antes de salir a bolsa o proyectos reales.</li>
-                  <li>• Menos “ruido diario” porque no ves el precio cambiar cada segundo.</li>
-                  <li>• Potencial de retorno elevado si un proyecto despega.</li>
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Oro y materias primas -->
+              <div class="p-5 rounded-2xl bg-amber-50/40 border border-amber-200/80">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Oro y materias primas</span>
+                <h3 class="mt-1.5 font-bold text-ink text-base">El refugio milenario</h3>
+                <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-ink/90">
+                  <li>• Reserva de valor histórica ante crisis e inflación.</li>
+                  <li>• <strong>No produce nada:</strong> no da dividendos ni intereses; solo vale lo que otro pague mañana.</li>
+                  <li>• Útil como complemento pequeño (5–10%), no como motor único.</li>
                 </ul>
               </div>
 
-              <div class="p-6 rounded-2xl bg-rose-50/40 border border-rose-200/70">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-rose-800">La trampa real</h3>
-                <ul class="mt-3 space-y-2 text-sm text-ink/90">
-                  <li>• <strong>Iliquidez:</strong> tu dinero puede quedar bloqueado 7–10 años.</li>
-                  <li>• Menos transparencia, comisiones elevadas y alta tasa de fracaso en startups.</li>
-                  <li>• No es un activo “básico”: solo tiene sentido con patrimonio ya consolidado.</li>
+              <!-- Bitcoin y Criptos -->
+              <div class="p-5 rounded-2xl bg-rose-50/40 border border-rose-200/80">
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-800">Bitcoin y Criptomonedas</span>
+                <h3 class="mt-1.5 font-bold text-ink text-base">Volatilidad y convicción</h3>
+                <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-ink/90">
+                  <li>• No es igual Bitcoin que miles de tokens o <em>memecoins</em>.</li>
+                  <li>• Caídas del 60–80%, riesgo de custodia/estafas y FOMO.</li>
+                  <li>• <strong>Regla:</strong> solo un porcentaje pequeño que no te quite el sueño.</li>
+                </ul>
+              </div>
+
+              <!-- Mercados privados -->
+              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
+                <span class="text-xs font-bold uppercase tracking-wider text-ink">Mercados privados</span>
+                <h3 class="mt-1.5 font-bold text-ink text-base">Startups, PE y Crowdfunding</h3>
+                <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-ink/90">
+                  <li>• Empresas no cotizadas o proyectos inmobiliarios.</li>
+                  <li>• <strong>Iliquidez total:</strong> capital bloqueado 7–10 años.</li>
+                  <li>• Que no cotice a diario no significa riesgo cero.</li>
                 </ul>
               </div>
             </div>
 
-            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
-              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
+            <div class="mt-5 p-4 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Debate abierto (9 min)</span>
               <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
-                ¿Te sentirías cómodo poniendo dinero en un proyecto sabiendo que no puedes pulsar un botón para recuperarlo durante años?
+                Entre el oro de toda la vida, Bitcoin como “oro digital” o invertir en startups/crowdfunding: ¿qué papel (y qué % máximo) les daríais en una cartera sensata?
               </p>
             </div>
           </div>
         `,
         guide: {
-          objective: 'Explicar en llano qué son los mercados privados y por qué la iliquidez y la falta de transparencia exigen mucha prudencia.',
+          objective: 'Comparar en 9 minutos tres activos fuera de la bolsa tradicional: el oro como refugio clásico, Bitcoin/criptos por su volatilidad y los mercados privados por su iliquidez.',
           say: [
-            'Entramos en la zona de mayor riesgo y complejidad. Los mercados privados son inversiones en empresas o proyectos que NO cotizan en bolsa: startups, fondos de private equity o crowdfunding inmobiliario/empresarial.',
-            'A veces se venden como “inversiones exclusivas sin volatilidad”. Ojo: que no veas el precio cambiar cada día no significa que no haya riesgo; simplemente no hay un mercado diario valorándolo.',
-            'El mayor riesgo aquí es la iliquidez: si necesitas ese dinero dentro de dos años, normalmente no puedes salir. Por eso suele reservarse a un porcentaje pequeño y cuando ya tienes una base líquida muy sólida.'
+            'Cuando salimos de acciones, bonos y pisos entramos en el terreno de los activos alternativos. Aquí juntamos tres mundos muy distintos: el oro, las criptomonedas y los mercados privados.',
+            'El oro lleva siglos protegiendo patrimonio en momentos de incertidumbre o inflación, pero tiene una pega: un lingote no fabrica nada ni reparte dividendos.',
+            'Bitcoin busca ser ese refugio escaso en versión digital, pero con una volatilidad brutal y mucho ruido alrededor (sobre todo cuando nos vamos a altcoins o memecoins).',
+            'Y los mercados privados (startups, venture capital, crowdfunding) suenan muy exclusivos, pero implican tener el dinero atrapado 7-10 años y asumir que muchos proyectos fracasan.'
           ],
-          roles: 'Moderador 2 define startups/crowdfunding con un ejemplo cercano. Moderador 1 subraya la idea de que “no ver el precio moverse” no equivale a “riesgo cero”.',
-          question: '¿Alguien ha probado alguna plataforma de crowdfunding inmobiliario o invertido en la startup de un conocido?',
-          watchOut: 'Mantener el ritmo ágil (3 min) para dejar tiempo a Criptos y Trading, que siempre generan más conversación.'
+          roles: 'Moderador 2 explica el oro y los mercados privados (iliquidez). Moderador 3 lanza el contraste con Bitcoin/criptos (FOMO vs tesis a largo plazo). Moderador 1 modera qué porcentaje máximo tiene sentido destinar aquí.',
+          question: '¿Alguno invierte en oro (físico o ETC), criptos o crowdfunding? ¿Os ayuda a diversificar o os genera más pendiente del móvil?',
+          watchOut: 'Evitar debates técnicos interminables sobre blockchain o minería; centrarse en el tamaño de la posición y la tranquilidad.'
         }
       },
 
       // -----------------------------------------------------------------------
-      // DIAPOSITIVA 11: CRIPTOMONEDAS
+      // DIAPOSITIVA 8 (DEBATE 5 · 6 MIN): FUTUROS, CORTOS Y TRADING
       // -----------------------------------------------------------------------
       {
-        id: 11,
-        shortTitle: 'Criptomonedas',
-        block: 'Zona Riesgo y Ruido',
-        timing: 'Min 37:00 – 41:00 (4 min)',
-        debateSeconds: 240,
+        id: 8,
+        shortTitle: 'Debate 5 · Futuros, Cortos y Trading',
+        block: 'Debate 5 · Especulación',
+        timing: 'Min 43:00 – 49:00 (6 min)',
+        debateSeconds: 360,
+        debateLabel: 'Debate 5 · Futuros, Cortos y Trading',
         render: () => `
-          <div class="max-w-4xl mx-auto">
+          <div class="max-w-5xl mx-auto">
             <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-bold uppercase tracking-wider">Zona Riesgo · Volatilidad muy alta</span>
-              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Activo joven y polarizante</span>
+              <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-bold uppercase tracking-wider">Debate 5 · Zona Especulación (Riesgo extremo)</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">Lo opuesto a dormir en paz</span>
             </div>
 
-            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Criptomonedas
-            </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted max-w-2xl">
-              Ni “el fin del dinero tradicional” mañana, ni ignorar que existen: entender la diferencia entre tesis y casino.
-            </p>
-
-            <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="text-xs font-bold uppercase text-ink">No todo es lo mismo</span>
-                <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">No es igual Bitcoin/Ethereum que miles de tokens o <em>memecoins</em> sin utilidad real.</p>
-              </div>
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="text-xs font-bold uppercase text-rose-800">Riesgos extra</span>
-                <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Caídas del 60–80%, custodia, hackeos, estafas y quiebra de plataformas.</p>
-              </div>
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="text-xs font-bold uppercase text-accent">Regla para dormir</span>
-                <p class="mt-2 text-xs sm:text-sm text-muted leading-relaxed">Si decides tener exposición, que sea un porcentaje pequeño que no te quite el sueño.</p>
-              </div>
-            </div>
-
-            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
-              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
-              <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
-                Cuando alguien mete dinero en cripto, ¿cuánto suele ser convicción en la tecnología y cuánto miedo a quedarse fuera (FOMO)?
-              </p>
-            </div>
-          </div>
-        `,
-        guide: {
-          objective: 'Abordar las criptomonedas sin fanatismo ni prejuicios, separando riesgo tecnológico/mercado del FOMO y las estafas.',
-          say: [
-            'Las criptomonedas generan debates apasionados. Desde una perspectiva sensata, lo primero es separar: no es lo mismo analizar Bitcoin como activo digital escaso que comprar la moneda de moda porque salió en TikTok.',
-            'A diferencia de una empresa o un bono, no generan beneficios ni intereses por sí solas; su precio depende puramente de oferta, demanda y adopción futura. Por eso sus subidas y caídas son brutales.',
-            'Además del riesgo de precio, añade el riesgo operativo: si pierdes tus claves o quiebra el exchange donde las guardas, no hay Fondo de Garantía que te rescate. Si te interesa, que sea un porcentaje pequeño que puedas ver caer un 70% sin perder el sueño.'
-          ],
-          roles: 'Moderador 3 (más dinámico) plantea las dos posturas extremas (cripto-entusiasta vs escéptico total). Moderador 2 aterriza el término medio: tamaño de posición pequeño y ojo con Hacienda (cada intercambio entre criptos también tributa).',
-          question: '¿Quién tiene o ha tenido cripto alguna vez? ¿Os hizo mirar el móvil más veces al día de la cuenta?',
-          watchOut: 'Evitar debates técnicos profundos sobre blockchain o minería; volver siempre a la pregunta central: “¿encaja con dormir en paz?”.'
-        }
-      },
-
-      // -----------------------------------------------------------------------
-      // DIAPOSITIVA 12: FUTUROS, CORTOS Y TRADING
-      // -----------------------------------------------------------------------
-      {
-        id: 12,
-        shortTitle: 'Futuros, Cortos y Trading',
-        block: 'Zona Especulación',
-        timing: 'Min 41:00 – 45:00 (4 min)',
-        debateSeconds: 240,
-        render: () => `
-          <div class="max-w-4xl mx-auto">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-bold uppercase tracking-wider">Zona Especulación · Riesgo extremo</span>
-              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">No es inversión tranquila</span>
-            </div>
-
-            <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+            <h2 class="mt-2.5 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
               Futuros, posiciones en corto y Trading
             </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted max-w-2xl">
-              Herramientas pensadas originalmente para profesionales o cobertura. Usadas para especular, son la vía más rápida para perder dinero y salud mental.
+            <p class="mt-1.5 text-sm sm:text-base text-muted max-w-3xl">
+              Herramientas profesionales de cobertura que, usadas para especular a corto plazo, queman dinero y salud mental.
             </p>
 
-            <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="p-5 rounded-2xl bg-rose-50/40 border border-rose-200/70">
                 <h3 class="font-bold text-ink text-base">Futuros y apalancamiento</h3>
                 <p class="mt-2 text-xs sm:text-sm text-ink/85 leading-relaxed">
-                  Contratos a plazo donde operas con dinero prestado. Multiplica ganancias… y <strong>multiplica pérdidas</strong> (puedes perder más de lo aportado).
+                  Contratos a plazo operando con dinero prestado. Multiplica ganancias… y <strong>multiplica pérdidas</strong> (puedes perder más de lo aportado).
                 </p>
               </div>
               <div class="p-5 rounded-2xl bg-rose-50/40 border border-rose-200/70">
                 <h3 class="font-bold text-ink text-base">Ponerse en corto</h3>
                 <p class="mt-2 text-xs sm:text-sm text-ink/85 leading-relaxed">
-                  Apostar a que un activo bajará. Ganancia limitada al 100%, pero <strong>pérdida teóricamente ilimitada</strong> si el precio se dispara.
+                  Apostar a que un activo bajará. Ganancia máxima del 100%, pero <strong>pérdida teóricamente ilimitada</strong> si el precio se dispara.
                 </p>
               </div>
               <div class="p-5 rounded-2xl bg-rose-50/40 border border-rose-200/70">
                 <h3 class="font-bold text-ink text-base">Day Trading</h3>
                 <p class="mt-2 text-xs sm:text-sm text-ink/85 leading-relaxed">
-                  Entrar y salir en horas/días compitiendo contra algoritmos. Los propios brókers avisan: <strong>~75–85% de minoristas pierden dinero</strong>.
+                  Entrar y salir en horas compitiendo contra algoritmos. Los propios brókers avisan por ley: <strong>~75–85% de minoristas pierden dinero</strong>.
                 </p>
               </div>
             </div>
 
-            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
-              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
+            <div class="mt-5 p-4 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Debate abierto (6 min)</span>
               <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
-                Si alguien ganase de verdad tanto dinero haciendo trading desde un coche de lujo… ¿por qué vive de vender cursos?
+                Si alguien ganase de verdad tanto dinero haciendo trading desde un coche de lujo… ¿por qué vive de vender cursos en redes?
               </p>
             </div>
           </div>
         `,
         guide: {
-          objective: 'Explicar claramente qué son futuros, cortos y trading, y vacunar a los asistentes contra el marketing agresivo en redes.',
+          objective: 'Explicar en 6 minutos qué son futuros, cortos y trading, y vacunar contra el marketing de gurús.',
           say: [
-            'Cerramos la escalera del riesgo con el trío que más dinero quema entre particulares: futuros, cortos y trading a corto plazo.',
-            'Un futuro es un acuerdo para comprar o vender algo en una fecha futura a un precio pactado (nació para que un agricultor o una aerolínea aseguren precios), pero usado con apalancamiento permite apostar 10.000 € poniendo solo 1.000 €. Si sale mal, te barren en minutos.',
-            'Ponerse en corto es pedir prestada una acción para venderla hoy y recomprarla más barata mañana. El riesgo es asimétrico: una acción puede caer hasta cero, pero puede subir un 500%.',
-            'Y sobre el trading diario: no hace falta opinar, basta leer el aviso obligatorio que los brókers de CFDs muestran por ley en Europa —entre el 75% y el 85% de cuentas minoristas pierden dinero. Compites contra superordenadores, pagas comisiones e impuestos en cada giro y acabas pegado a la pantalla.'
+            'Cerramos la escalera del riesgo con el trío que más dinero quema entre particulares: futuros, cortos y trading diario.',
+            'Un futuro es un acuerdo a plazo (nació para cubrir precios reales, como aerolíneas o agricultores), pero con apalancamiento te permite apostar 10.000 € poniendo 1.000 €. Si gira en contra, te barren.',
+            'Ponerse en corto es vender algo prestado esperando recomprarlo más barato: si sube mucho, las pérdidas no tienen techo. Y en day trading compites contra superordenadores pagando comisiones e impuestos en cada giro.'
           ],
-          roles: 'Moderador 1 explica futuros y cortos con ejemplos sencillos. Moderador 2 recuerda el dato oficial de la CNMV/ESMA sobre pérdidas en CFDs/trading. Moderador 3 remata con el humor de los “gurús de Instagram”.',
+          roles: 'Moderador 1 define futuros y cortos en lenguaje llano. Moderador 2 recuerda el aviso legal de CNMV/ESMA (75–85% pierden). Moderador 3 dinamiza con el humor sobre los cursos de redes sociales.',
           question: '¿A cuántos os salen anuncios cada semana prometiendo “vivir del trading con 15 minutos al día”?',
-          watchOut: 'Respetar si algún asistente hace trading por afición, pero dejar clarísimo que es especulación de alto riesgo y lo opuesto a “invertir para dormir en paz”.'
+          watchOut: 'Mantenerlo en 6 minutos y respetar si alguien hace trading por ocio dejando claro que es especulación, no ahorro.'
         }
       },
 
       // -----------------------------------------------------------------------
-      // DIAPOSITIVA 13: FISCALIDAD EN ESPAÑA (SIN DRAMAS)
+      // DIAPOSITIVA 9 (DEBATE 6 · 8 MIN): FISCALIDAD Y CUENTA FINANCIA EUROPA
       // -----------------------------------------------------------------------
       {
-        id: 13,
-        shortTitle: 'Fiscalidad en España',
-        block: 'Impuestos',
-        timing: 'Min 45:00 – 48:00 (3 min)',
-        debateSeconds: 180,
-        render: () => `
-          <div class="max-w-4xl mx-auto">
-            <span class="text-xs font-bold uppercase tracking-widest text-accent">Pincelada práctica</span>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Fiscalidad en España, sin dramas
-            </h2>
-            <p class="mt-2 text-base sm:text-lg text-muted">
-              Cuatro ideas básicas para no llevarte sustos con Hacienda y aprovechar las reglas a tu favor.
-            </p>
-
-            <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="text-xs font-bold uppercase text-accent">1 · Solo tributas al materializar</span>
-                <p class="mt-1.5 text-sm text-ink/90">
-                  Si tus acciones o fondos suben pero <strong>no vendes</strong>, no pagas IRPF (salvo intereses y dividendos cobrados).
-                </p>
-              </div>
-
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="text-xs font-bold uppercase text-accent">2 · Base del ahorro (progresiva)</span>
-                <p class="mt-1.5 text-sm text-ink/90">
-                  Las ganancias tributan por tramos: <strong>19%</strong> hasta 6.000 €, <strong>21%</strong> hasta 50.000 €, <strong>23%</strong> hasta 200.000 € (y tramos superiores hasta el 30%).
-                </p>
-              </div>
-
-              <div class="p-5 rounded-2xl bg-teal-50/50 border border-teal-200/70">
-                <span class="text-xs font-bold uppercase text-teal-800">3 · Superpoder de los fondos</span>
-                <p class="mt-1.5 text-sm text-ink/90">
-                  En España puedes <strong>traspasar de un fondo a otro sin pagar impuestos</strong>, manteniendo el interés compuesto intacto. En acciones, ETFs o criptos cada venta/cambio tributa.
-                </p>
-              </div>
-
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200/80">
-                <span class="text-xs font-bold uppercase text-ink">4 · Pérdidas y brókers extranjeros</span>
-                <p class="mt-1.5 text-sm text-ink/90">
-                  Puedes compensar pérdidas con ganancias (hasta 4 años). Y si usas cuentas/brókers fuera de España, vigila la declaración manual y el <strong>Modelo 720</strong> (&gt;50.000 € por bloque).
-                </p>
-              </div>
-            </div>
-          </div>
-        `,
-        guide: {
-          objective: 'Quitar el miedo irracional a Hacienda con 4 reglas prácticas en España (territorio común) y enlazar con la siguiente diapositiva.',
-          say: [
-            'Mucha gente no invierte porque piensa que Hacienda le va a complicar la vida. En realidad, con cuatro ideas básicas lo tienes controlado.',
-            'Primero: en general solo pagas impuestos sobre la ganancia cuando vendes, cobras intereses o recibes dividendos. Si tu fondo sube y no lo tocas, no pagas nada.',
-            'Segundo: tributa en la base del ahorro por tramos (empezando en el 19% hasta 6.000 € de ganancia). Tercero: el gran regalo fiscal español es el traspaso entre fondos de inversión —puedes reequilibrar tu cartera sin pasar por caja hasta el día en que necesites el dinero.',
-            'Y cuarto: si operas en entidades españolas suele aparecer casi todo en el borrador; si usas brókers extranjeros, tendrás que meter los datos a mano y acordarte del Modelo 720 si superas 50.000 € fuera.'
-          ],
-          roles: 'Moderador 2 expone los 4 puntos en 2-3 minutos de forma muy directa. Moderador 1 conecta con el bloque siguiente: “y ojo, que además de las reglas generales, vivir en España tiene ahora incentivos nuevos”.',
-          question: '¿A alguien le había frenado alguna vez el tema de cómo declararlo luego en la Renta?',
-          watchOut: 'No entrar en casuística fiscal personal compleja (regla antiaplicación de 2 meses, País Vasco/Navarra al detalle); remitir a un asesor fiscal para casos particulares.'
-        }
-      },
-
-      // -----------------------------------------------------------------------
-      // DIAPOSITIVA 14: INVERSIONES POR RESIDENCIA — CUENTA FINANCIA EUROPA
-      // -----------------------------------------------------------------------
-      {
-        id: 14,
-        shortTitle: 'Ventajas por residencia',
-        block: 'Impuestos y entorno',
-        timing: 'Min 48:00 – 53:00 (5 min)',
-        debateSeconds: 300,
+        id: 9,
+        shortTitle: 'Debate 6 · Fiscalidad y Financia Europa',
+        block: 'Debate 6 · Impuestos',
+        timing: 'Min 49:00 – 57:00 (8 min)',
+        debateSeconds: 480,
+        debateLabel: 'Debate 6 · Fiscalidad e Incentivos en España',
         render: () => `
           <div class="max-w-5xl mx-auto">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold uppercase tracking-wider">Invertir según dónde resides</span>
-              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">RDL 29/2026 · Pendiente desarrollo (&lt; feb. 2027)</span>
+              <span class="px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-bold uppercase tracking-wider">Debate 6 · Impuestos e incentivos por residencia</span>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-muted text-xs font-semibold">RDL 29/2026 · Pendiente reglamento (&lt; feb. 2027)</span>
             </div>
 
-            <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Incentivos locales: Cuenta Financia Europa
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+              Fiscalidad en España y Cuenta Financia Europa
             </h2>
-            <p class="mt-1.5 text-sm sm:text-base text-muted max-w-3xl">
-              Muchos países premian fiscalmente invertir en casa (ISA en UK, PEA en Francia). En España se aprobó en nov. 2026 esta nueva cuenta para dirigir ahorro hacia empresas europeas.
-            </p>
 
-            <!-- Tres bloques limpios: Ventajas, Reglas y Ejemplo numérico -->
-            <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Fila superior: 3 claves rápidas de fiscalidad general -->
+            <div class="mt-3.5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-canvas border border-stone-200/80">
+                <strong class="text-accent uppercase block">1. Base del ahorro</strong>
+                <span class="text-ink/90 mt-1 block">Tributas al vender o cobrar dividendos: <strong>19%</strong> hasta 6.000 €, <strong>21%</strong> hasta 50.000 €, <strong>23%</strong> hasta 200.000 € (hasta 30%).</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-teal-50/50 border border-teal-200/70">
+                <strong class="text-teal-800 uppercase block">2. Traspaso de fondos</strong>
+                <span class="text-ink/90 mt-1 block">En España cambias de fondo sin pagar impuestos hasta reembolsar (en acciones/ETFs/criptos cada venta tributa).</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-canvas border border-stone-200/80">
+                <strong class="text-ink uppercase block">3. Pérdidas y extranjero</strong>
+                <span class="text-ink/90 mt-1 block">Compensas pérdidas hasta 4 años. Brókers extranjeros requieren declaración manual y <strong>Modelo 720</strong> (&gt;50.000 €).</span>
+              </div>
+            </div>
 
-              <!-- Bloque 1: Ventajas -->
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200 flex flex-col justify-between">
-                <div>
-                  <span class="text-xs font-bold uppercase text-teal-700">2 Ventajas fiscales clave</span>
-                  <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-ink/90 leading-relaxed">
-                    <li><strong class="text-ink">Diferimiento:</strong> rota acciones y ETFs europeos dentro sin tributar hasta retirar.</li>
-                    <li><strong class="text-ink">A partir de 5 años:</strong> <strong>100% exento</strong> en los primeros 10.000 € de ganancia (vitalicio) y <strong>20% exento</strong> en el exceso.</li>
-                  </ul>
+            <!-- Fila inferior: Ventajas por residencia — Cuenta Financia Europa -->
+            <div class="mt-3.5 grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+              <div class="lg:col-span-2 p-4 rounded-2xl bg-canvas border border-stone-200">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-xs font-bold uppercase text-ink">Novedad por residencia: Cuenta Financia Europa</span>
+                  <span class="text-[11px] font-semibold text-muted">Similar a ISA (UK) o PEA (Francia)</span>
                 </div>
-                <p class="mt-3 pt-2.5 border-t border-stone-200/80 text-[11px] text-muted">
-                  Sin penalización si sacas antes (pagas IRPF normal). Los dividendos sí tributan cada año.
-                </p>
+                <ul class="mt-2 space-y-1.5 text-xs sm:text-sm text-ink/90 leading-snug">
+                  <li>• <strong>Diferimiento:</strong> compras, vendes y rotas acciones/ETFs europeos dentro sin tributar hasta retirar.</li>
+                  <li>• <strong>Exención a 5 años:</strong> <strong>100% exento</strong> en los primeros 10.000 € de ganancia (cupo vitalicio) y <strong>20% exento</strong> en el exceso (dividendos sí tributan cada año).</li>
+                  <li>• <strong>Condiciones:</strong> acciones UE/EEE o fondos/ETFs con <strong>≥ 70% europeo</strong> (fuera S&amp;P 500 y MSCI World). Tope <strong>150.000 €</strong> (1 cuenta/persona). Crea también el <em>SIALP Financia Europa</em> (10.000 €/año 100% exento a 5 años).</li>
+                </ul>
               </div>
 
-              <!-- Bloque 2: Reglas y peaje -->
-              <div class="p-5 rounded-2xl bg-canvas border border-stone-200 flex flex-col justify-between">
-                <div>
-                  <span class="text-xs font-bold uppercase text-accent">El peaje y los límites</span>
-                  <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-ink/90 leading-relaxed">
-                    <li><strong class="text-ink">Solo Europa:</strong> acciones UE/EEE y fondos/ETFs con <strong>≥ 70% europeo</strong> (quedan fuera S&amp;P 500 y MSCI World).</li>
-                    <li><strong class="text-ink">Topes:</strong> 1 cuenta por persona y hasta <strong>150.000 €</strong> aportados en efectivo.</li>
-                  </ul>
-                </div>
-                <p class="mt-3 pt-2.5 border-t border-stone-200/80 text-[11px] text-muted">
-                  <strong>Extra:</strong> crea el <em>SIALP Financia Europa</em> (hasta 10.000 €/año, ganancias 100% exentas a los 5 años).
-                </p>
-              </div>
-
-              <!-- Bloque 3: Ejemplo numérico real -->
-              <div class="p-5 rounded-2xl bg-accentSoft/70 border border-accent/25 flex flex-col justify-between">
+              <!-- Ejemplo numérico -->
+              <div class="p-4 rounded-2xl bg-accentSoft/75 border border-accent/25 flex flex-col justify-between">
                 <div>
                   <span class="text-xs font-bold uppercase text-accent">Ejemplo: 30.000 € a 6 años</span>
-                  <p class="mt-1 text-xs text-muted">Suponiendo <strong>20.000 € de ganancia</strong> al vender:</p>
-
-                  <div class="mt-3 space-y-2 text-xs sm:text-sm">
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/80 border border-stone-200/70">
+                  <p class="text-[11px] text-muted mt-0.5">Con <strong>20.000 € de ganancia</strong>:</p>
+                  <div class="mt-2 space-y-1.5 text-xs">
+                    <div class="flex justify-between p-2 rounded-xl bg-white/85">
                       <span class="text-muted">ETF S&amp;P 500</span>
                       <span class="font-bold text-ink">4.080 € IRPF</span>
                     </div>
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-accent/30">
+                    <div class="flex justify-between p-2 rounded-xl bg-white border border-accent/30">
                       <span class="text-ink font-medium">Financia Europa</span>
                       <span class="font-bold text-teal-700">1.560 € IRPF</span>
                     </div>
                   </div>
                 </div>
-
-                <div class="mt-3 pt-2.5 border-t border-accent/20 flex items-center justify-between">
+                <div class="mt-2 pt-2 border-t border-accent/20 flex items-center justify-between">
                   <span class="text-xs font-semibold text-ink">Ahorro fiscal</span>
-                  <span class="px-2.5 py-1 rounded-lg bg-accent text-white text-xs font-bold">2.520 €</span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-accent text-white text-xs font-bold">2.520 €</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3.5 p-3.5 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-accent">Debate abierto (8 min)</span>
+              <p class="mt-0.5 text-xs sm:text-sm font-semibold text-ink">
+                ¿Compensa renunciar al mercado de EE. UU. por ahorrarte esos impuestos, o conviene usarla solo para la pata europea de tu cartera?
+              </p>
+            </div>
+          </div>
+        `,
+        guide: {
+          objective: 'Explicar en 8 minutos las reglas fiscales básicas en España y debatir el impacto real de la nueva Cuenta Financia Europa.',
+          say: [
+            'Quitémosle el miedo a Hacienda con tres reglas: pagas por tramos (desde el 19%) solo al vender o cobrar dividendos, los fondos españoles son traspasables sin tributar, y si usas brókers extranjeros te toca meterlo a mano en la Renta.',
+            'Además, donde resides importa: en España se convalidó en noviembre de 2026 (RDL 29/2026) la Cuenta Financia Europa, pendiente aún del reglamento de Hacienda y registro de la CNMV antes de febrero de 2027.',
+            'Te permite rotar acciones y ETFs europeos sin tributar y, pasados 5 años, deja exentos al 100% los primeros 10.000 € de ganancia y al 20% el resto (hasta 150.000 € aportados), pero exige invertir al menos un 70% en Europa (fuera S&P 500 y MSCI World).',
+            'En el ejemplo de 30.000 € a 6 años con 20.000 € de ganancia, te ahorras 2.520 € en impuestos frente a un ETF del S&P 500.'
+          ],
+          roles: 'Moderador 2 resume la fiscalidad general y la Cuenta Financia Europa + SIALP. Moderador 3 lanza el debate: “¿y si EE. UU. rinde más que Europa en esos 6 años?”. Moderador 1 recuerda no elegir una inversión solo por motivos fiscales.',
+          question: 'Viendo el ejemplo de los 2.520 € de ahorro fiscal, ¿la usaríais en 2027 para vuestra parte europea o preferís un fondo global sin restricciones geográficas?',
+          watchOut: 'Dejar 3 minutos finales para la diapositiva de cierre y preguntas abiertas.'
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // DIAPOSITIVA 10: CIERRE RÁPIDO — PARTES 3 Y 4 + QR Y Q&A (3 MIN)
+      // -----------------------------------------------------------------------
+      {
+        id: 10,
+        shortTitle: 'Cierre, Partes 3-4 y QR',
+        block: 'Cierre y Q&A',
+        timing: 'Min 57:00 – 60:00 (3 min)',
+        debateSeconds: 180,
+        debateLabel: 'Cierre y preguntas finales',
+        render: () => `
+          <div class="max-w-5xl mx-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-accent">La serie continúa · Recursos</span>
+                <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                  Próximas sesiones y tus herramientas
+                </h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-stone-100 text-xs font-semibold text-ink">Turno libre de preguntas</span>
+            </div>
+
+            <!-- Próximas partes 3 y 4 compactas -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl bg-canvas border border-stone-200 flex items-start gap-3">
+                <span class="px-2.5 py-1 rounded-xl bg-teal-50 text-teal-800 text-xs font-bold shrink-0">Parte 3</span>
+                <div>
+                  <h3 class="font-bold text-ink text-sm sm:text-base">Economía de Empresa</h3>
+                  <p class="text-xs text-muted mt-0.5">Cómo funciona un negocio por dentro: facturación, márgenes, caja y decisiones.</p>
                 </div>
               </div>
 
-            </div>
-
-            <div class="mt-5 p-4 rounded-2xl bg-white border-l-4 border-accent shadow-sm">
-              <span class="text-xs font-bold uppercase tracking-wider text-accent">Para debatir</span>
-              <p class="mt-1 text-sm sm:text-base font-semibold text-ink">
-                ¿Compensa renunciar al mercado de EE. UU. por ahorrarte esos impuestos, o conviene usarla solo como una pieza más de tu cartera?
-              </p>
-            </div>
-          </div>
-        `,
-        guide: {
-          objective: 'Mostrar que dónde resides importa (vehículos incentivados por cada Estado) usando el caso real y actual de España: la Cuenta Financia Europa.',
-          say: [
-            'Un punto del que se habla poco: las reglas del juego cambian según dónde seas residente fiscal. En Reino Unido tienen las cuentas ISA, en Francia el PEA… y en España acabamos de estrenar marco legal con la Cuenta de Ahorro e Inversión Financia Europa (convalidada en noviembre de 2026 por el Real Decreto-ley 29/2026).',
-            'Importante avisar: aunque ya es ley, todavía no se puede abrir hoy mismo porque faltan el reglamento de Hacienda y el registro de productos elegibles de la CNMV, previstos antes de febrero de 2027.',
-            '¿Cómo funciona? A cambio de invertir en Europa (acciones UE/EEE o fondos/ETFs con al menos un 70% europeo —fuera S&P 500 y MSCI World—), te dejan rotar inversiones dentro sin tributar y, pasados 5 años, los primeros 10.000 € de ganancia están 100% exentos (cupo vitalicio) y el resto tiene un 20% de exención. Límite de 1 cuenta por persona y 150.000 € aportados (además del SIALP Financia Europa de hasta 10.000 €/año 100% exento a los 5 años).',
-            'Mirad el ejemplo en pantalla: con 30.000 € invertidos 6 años logrando 20.000 € de ganancia, en un ETF del S&P 500 pagarías 4.080 € de IRPF; en la Cuenta Financia Europa los primeros 10.000 € quedan exentos y del resto solo tributa el 80% (8.000 €), pagando 1.560 €. Te ahorras 2.520 € en impuestos.'
-          ],
-          roles: 'Moderador 2 explica el concepto de ventajas por residencia y detalla las condiciones de Financia Europa + SIALP. Moderador 3 abre el contrapunto clave: “¿y si en esos 6 años EE. UU. rinde mucho más que Europa, de qué sirve el ahorro fiscal?”. Moderador 1 sintetiza: puede tener sentido para la parte europea de una cartera global, no necesariamente para el 100%.',
-          question: 'Viendo el ejemplo de los 2.520 € de ahorro fiscal, ¿os planteáis abrir una en 2027 para la parte europea de vuestros ahorros o preferís un fondo global sin ataduras geográficas?',
-          watchOut: 'Recalcar la gran regla de oro fiscal: “no dejes que la cola fiscal mueva al perro de la inversión”. Primero decide en qué quieres invertir y luego busca el envoltorio más eficiente.'
-        }
-      },
-
-      // -----------------------------------------------------------------------
-      // DIAPOSITIVA 15: LA SERIE CONTINÚA (PARTES 3 Y 4)
-      // -----------------------------------------------------------------------
-      {
-        id: 15,
-        shortTitle: 'Próximas sesiones',
-        block: 'Hoja de ruta',
-        timing: 'Min 53:00 – 55:00 (2 min)',
-        render: () => `
-          <div class="max-w-4xl mx-auto">
-            <span class="text-xs font-bold uppercase tracking-widest text-accent">La serie continúa</span>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              Próximas paradas de Economía Básica
-            </h2>
-            <p class="mt-2 text-base text-muted">
-              Esto no acaba aquí: seguimos construyendo claridad financiera paso a paso.
-            </p>
-
-            <!-- Línea temporal de las 4 partes -->
-            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              <div class="p-5 rounded-2xl bg-stone-100/80 border border-stone-200 opacity-75">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Parte 1 · Hecha</span>
-                <h3 class="mt-2 font-bold text-ink">Salud Financiera Real</h3>
-                <p class="mt-1 text-xs text-muted">Tu foto financiera, gastos, deudas y colchón.</p>
-              </div>
-
-              <div class="p-5 rounded-2xl bg-accentSoft border-2 border-accent">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-accent">Parte 2 · Hoy</span>
-                <h3 class="mt-2 font-bold text-ink">Invertir en paz</h3>
-                <p class="mt-1 text-xs text-ink/80">De cuentas remuneradas a trading, ladrillo e incentivos fiscales.</p>
-              </div>
-
-              <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800">Parte 3 · Próxima</span>
-                <h3 class="mt-2 font-bold text-ink">Economía de Empresa</h3>
-                <p class="mt-1 text-xs text-muted">Cómo funciona por dentro un negocio: ingresos, márgenes, caja y decisiones.</p>
-              </div>
-
-              <div class="p-5 rounded-2xl bg-white border border-stone-200 shadow-sm">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800">Parte 4 · Próxima</span>
-                <h3 class="mt-2 font-bold text-ink">Entiende tu Nómina</h3>
-                <p class="mt-1 text-xs text-muted">Bruto vs. neto, IRPF, Seguridad Social, pagas y retribución flexible sin misterio.</p>
+              <div class="p-4 rounded-2xl bg-canvas border border-stone-200 flex items-start gap-3">
+                <span class="px-2.5 py-1 rounded-xl bg-teal-50 text-teal-800 text-xs font-bold shrink-0">Parte 4</span>
+                <div>
+                  <h3 class="font-bold text-ink text-sm sm:text-base">Entiende tu Nómina</h3>
+                  <p class="text-xs text-muted mt-0.5">Bruto vs. neto, IRPF, Seguridad Social, pagas y retribución flexible sin misterio.</p>
+                </div>
               </div>
             </div>
-          </div>
-        `,
-        guide: {
-          objective: 'Generar ganas para las siguientes entregas del ciclo interno de formación.',
-          say: [
-            'Antes de pasar a las herramientas finales y las últimas preguntas, os dejamos el mapa de lo que viene en la serie.',
-            'En la Parte 3 hablaremos de Economía de Empresa: cómo leer y entender la salud de un negocio (facturación, margen, tesorería…), algo útil tanto para nuestro día a día profesional como si algún día analizáis empresas para invertir.',
-            'Y en la Parte 4 aterrizaremos algo que vemos todos los meses pero casi nadie nos enseñó a leer bien: cómo entender cada línea de tu nómina, las retenciones de IRPF y las cotizaciones.'
-          ],
-          roles: 'Moderador 1 presenta las Partes 3 y 4 y anima a proponer dudas concretas que quieran ver resueltas en la sesión de nóminas.',
-          question: 'De cara a la Parte 3 (empresa) y la Parte 4 (nómina), ¿qué duda concreta os gustaría que incluyéramos seguro?',
-          watchOut: 'Anotar las sugerencias del equipo para la preparación de las siguientes sesiones.'
-        }
-      },
 
-      // -----------------------------------------------------------------------
-      // DIAPOSITIVA 16: RECURSOS, CÓDIGOS QR Y DEBATE FINAL
-      // -----------------------------------------------------------------------
-      {
-        id: 16,
-        shortTitle: 'Recursos y Q&A',
-        block: 'Cierre',
-        timing: 'Min 55:00 – 60:00 (5 min)',
-        debateSeconds: 300,
-        debateLabel: 'Debate final y Q&A',
-        render: () => `
-          <div class="max-w-5xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto">
-              <span class="text-xs font-bold uppercase tracking-widest text-accent">Para pasar a la acción · Preguntas abiertas</span>
-              <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-                Tus herramientas y debate final
-              </h2>
-              <p class="mt-1.5 text-sm sm:text-base text-muted">
-                Escanea los códigos QR para revisar tu foto financiera antes de dar el siguiente paso.
-              </p>
-            </div>
-
-            <!-- Dos tarjetas con QR generados en SVG -->
-            <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div class="p-6 rounded-3xl bg-canvas border border-stone-200 flex flex-col sm:flex-row items-center gap-5">
-                <div id="qr-radiografia" class="w-32 h-32 shrink-0 bg-white p-2 rounded-2xl border border-stone-200 flex items-center justify-center"></div>
-                <div class="text-center sm:text-left">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-accent">${RESOURCES.radiografia.subtitle}</span>
-                  <h3 class="mt-1 text-lg font-bold text-ink">${RESOURCES.radiografia.title}</h3>
-                  <p class="mt-1 text-xs text-muted leading-relaxed">${RESOURCES.radiografia.desc}</p>
+            <!-- Dos tarjetas con QR -->
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 sm:p-5 rounded-3xl bg-white border border-stone-200 flex items-center gap-4 shadow-sm">
+                <div id="qr-radiografia" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-canvas p-1.5 rounded-2xl border border-stone-200 flex items-center justify-center"></div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-accent">${RESOURCES.radiografia.subtitle}</span>
+                  <h3 class="mt-0.5 text-base font-bold text-ink">${RESOURCES.radiografia.title}</h3>
+                  <p class="mt-1 text-xs text-muted leading-snug">${RESOURCES.radiografia.desc}</p>
                   <a
                     href="${RESOURCES.radiografia.url}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-accent hover:underline break-all"
+                    class="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-accent hover:underline break-all"
                   >
                     salud.thechillfinance.es ↗
                   </a>
                 </div>
               </div>
 
-              <div class="p-6 rounded-3xl bg-canvas border border-stone-200 flex flex-col sm:flex-row items-center gap-5">
-                <div id="qr-patrimonio" class="w-32 h-32 shrink-0 bg-white p-2 rounded-2xl border border-stone-200 flex items-center justify-center"></div>
-                <div class="text-center sm:text-left">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800">${RESOURCES.patrimonio.subtitle}</span>
-                  <h3 class="mt-1 text-lg font-bold text-ink">${RESOURCES.patrimonio.title}</h3>
-                  <p class="mt-1 text-xs text-muted leading-relaxed">${RESOURCES.patrimonio.desc}</p>
+              <div class="p-4 sm:p-5 rounded-3xl bg-white border border-stone-200 flex items-center gap-4 shadow-sm">
+                <div id="qr-patrimonio" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-canvas p-1.5 rounded-2xl border border-stone-200 flex items-center justify-center"></div>
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-teal-800">${RESOURCES.patrimonio.subtitle}</span>
+                  <h3 class="mt-0.5 text-base font-bold text-ink">${RESOURCES.patrimonio.title}</h3>
+                  <p class="mt-1 text-xs text-muted leading-snug">${RESOURCES.patrimonio.desc}</p>
                   <a
                     href="${RESOURCES.patrimonio.url}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-teal-800 hover:underline break-all"
+                    class="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-teal-800 hover:underline break-all"
                   >
                     finanzas-personales-sepia-six.vercel.app ↗
                   </a>
                 </div>
               </div>
             </div>
-
-            <div class="mt-6 text-center text-xs sm:text-sm font-medium text-muted">
-              ¡Gracias por participar! Dejamos esta pantalla fija para vuestras últimas preguntas.
-            </div>
           </div>
         `,
         guide: {
-          objective: 'Dejar los recursos prácticos en pantalla, recoger las últimas preguntas y cerrar en hora (minuto 60).',
+          objective: 'Anunciar las Partes 3 y 4, dejar proyectados los QR y responder las últimas preguntas antes de cerrar en el minuto 60.',
           say: [
-            'Os dejamos en pantalla dos recursos muy útiles para llevar esto a tierra: a la izquierda, la Radiografía Financiera creada por Cristian y Raúl (salud.thechillfinance.es) para diagnosticar vuestro punto de partida; y a la derecha, la app de gestión de patrimonio y radiografía financiera inspirada en la anterior.',
-            'Quedaos con una última idea hoy: invertir bien suele ser más aburrido de lo que sale en redes sociales. Si entiendes dónde estás, tienes paciencia y diversificas con cabeza, ya vas por delante de la mayoría.',
-            '¡Muchísimas gracias a todos por la participación! Abrimos estos últimos minutos para cualquier pregunta que se haya quedado en el tintero.'
+            'Para cerrar: seguimos con la Parte 3 (Economía de Empresa) y la Parte 4 (Entiende tu Nómina). Decidnos qué dudas queréis ver en cada una.',
+            'Tenéis en pantalla los QR de la Radiografía Financiera (por Cristian y Raúl) y la app de Gestión de Patrimonio inspirada en ella. ¡Muchas gracias y abrimos preguntas finales!'
           ],
-          roles: 'Los 3 moderadores responden en ping-pong las últimas preguntas rápidas y cierran agradeciendo la asistencia.',
-          question: '¿Alguien se ha quedado con alguna duda pendiente o algún tema que quiera comentar antes de cerrar?',
-          watchOut: 'Mantener esta diapositiva proyectada incluso al terminar la reunión para que los asistentes puedan escanear los QR tranquilamente al salir.'
+          roles: 'Moderador 1 anuncia Partes 3 y 4; Moderadores 2 y 3 señalan los QR y responden las últimas dudas en ping-pong.',
+          question: '¿Qué duda concreta queréis que resolvamos en la sesión de Nóminas o Economía de Empresa, y qué pregunta os queda de hoy?',
+          watchOut: 'Dejar esta pantalla proyectada al acabar para que la gente escanee los QR al salir.'
         }
       }
     ];
@@ -1655,7 +1348,7 @@
       renderDebateTimer(slide);
 
       // Si estamos en la diapositiva final (QR), renderizar los dos QR
-      if (slide.id === 16) {
+      if (slide.id === 10) {
         renderQRCode('qr-radiografia', RESOURCES.radiografia.url);
         renderQRCode('qr-patrimonio', RESOURCES.patrimonio.url);
       }
@@ -1764,13 +1457,15 @@
           <h3 class="text-base font-bold text-ink">Estructura general (60 minutos) y reparto entre los 3 moderadores</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-muted leading-relaxed">
             <div class="p-3 rounded-xl bg-canvas border border-stone-100">
-              <strong class="text-ink block">Bloques de tiempo</strong>
-              • Inicio y reglas (Diapos 1-2): 3 min<br/>
-              • Repaso Parte 1 (Diapo 3): 6 min<br/>
-              • Mapa Riesgo/Rentabilidad (Diapo 4): 4 min<br/>
-              • Estabilidad, Crecimiento y Ladrillo (Diapos 5-9): 21 min<br/>
-              • Zona Riesgo y Especulación (Diapos 10-12): 11 min<br/>
-              • Fiscalidad, Financia Europa, Partes 3-4 y Q&amp;A (Diapos 13-16): 15 min
+              <strong class="text-ink block">Bloques de tiempo (60 min)</strong>
+              • Portada + Repaso Parte 1 + Mapa (Diapos 1-3): 8 min<br/>
+              • Debate 1: Cuentas y Bonos (Diapo 4): 6 min<br/>
+              • Debate 2: Fondos, ETF, Roboadvisor y Acciones (Diapo 5): 11 min<br/>
+              • Debate 3: El Ladrillo (Diapo 6): 9 min<br/>
+              • Debate 4: Oro, Bitcoin y Privados (Diapo 7): 9 min<br/>
+              • Debate 5: Futuros, Cortos y Trading (Diapo 8): 6 min<br/>
+              • Debate 6: Fiscalidad y Financia Europa (Diapo 9): 8 min<br/>
+              • Cierre: Partes 3-4, QR y Q&amp;A (Diapo 10): 3 min
             </div>
             <div class="p-3 rounded-xl bg-canvas border border-stone-100">
               <strong class="text-ink block">Reparto ágil entre 3 personas</strong>
